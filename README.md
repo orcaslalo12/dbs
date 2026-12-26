@@ -26,7 +26,7 @@ node tests/browser.mjs /tmp/atlas-test
 
 ## Publish it
 
-**GitHub Pages.** Push the project to a repository with a `main` branch. In Settings, Pages, choose *GitHub Actions* as the source. The workflow in `.github/workflows/pages.yml` tests, builds and deploys on every push. Paths are relative, so any repository name works.
+**GitHub Pages.** Push the project to a repository with a `main` branch. In Settings, Pages, choose *GitHub Actions* as the source. Do not use *Deploy from a branch*: it publishes the source code instead of the built site, and the page stays blank. The workflow in `.github/workflows/pages.yml` tests, builds and deploys on every push. Paths are relative, so any repository name works.
 
 **Vercel.** Import the repository. Vercel detects Vite: build command `npm run build`, output directory `dist`.
 
@@ -53,4 +53,4 @@ Add an object to `src/data/targets.json` and its publication to `src/data/refere
 
 ## Licence
 
-No licence has been chosen yet for the code. The imaging data keep their own terms (see `docs/DATA.md`).
+The code is under the MIT licence (see `LICENSE`). The imaging files in `src/assets` are not covered by it and keep their own terms (see `docs/DATA.md`).
