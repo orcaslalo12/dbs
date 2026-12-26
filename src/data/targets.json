@@ -1,0 +1,1383 @@
+[
+ {
+  "id": "dbs-stn-pd-early",
+  "modality": "DBS",
+  "abbr": "STN",
+  "name": "Subthalamic nucleus",
+  "structure": "Subthalamic nucleus",
+  "condition": "Parkinson's disease",
+  "group": "Parkinson's disease",
+  "status": "labelled",
+  "statusNote": "US labelling covers bilateral STN or GPi stimulation for levodopa-responsive Parkinson's disease of at least 4 years' duration not adequately controlled by medication. This cohort had early-stage disease, which is earlier than the labelled population.",
+  "statusSource": "medtronic",
+  "coordinates": {
+   "system": "MNI152 (RAS, mm)",
+   "template": "ICBM 2009b nonlinear asymmetric",
+   "left": null,
+   "right": [
+    11.25,
+    -13.56,
+    -7.44
+   ],
+   "range": null,
+   "sd": null,
+   "sideBasis": "Both sides pooled onto positive x by the source"
+  },
+  "acpc": null,
+  "measurement": {
+   "type": "Outcome map peak",
+   "description": "Peak of the electric-field map most associated with slower motor progression"
+  },
+  "study": {
+   "type": "Post hoc analysis of a randomized pilot trial",
+   "n": 14,
+   "population": "Early-stage Parkinson's disease, bilateral STN-DBS"
+  },
+  "reference": "hacker2023",
+  "original": null,
+  "anatomy": "Small lens-shaped nucleus between the zona incerta and the substantia nigra, medial to the internal capsule. Its dorsolateral part is sensorimotor, with associative and limbic territory towards the anteromedial tip.",
+  "rationale": "Stimulation of the dorsolateral STN tracked with less motor progression, and connectivity to the supplementary and primary motor cortex carried a similar signal.",
+  "notes": "The symptomatic motor improvement peak was 0.12 mm away (11.2, −13.7, −7.4)."
+ },
+ {
+  "id": "dbs-stn-pd-adv",
+  "modality": "DBS",
+  "abbr": "STN",
+  "name": "Subthalamic nucleus (combined motor cluster)",
+  "structure": "Subthalamic nucleus",
+  "condition": "Parkinson's disease",
+  "group": "Parkinson's disease",
+  "status": "labelled",
+  "statusNote": "US labelling covers bilateral STN or GPi stimulation for levodopa-responsive Parkinson's disease of at least 4 years' duration not adequately controlled by medication.",
+  "statusSource": "medtronic",
+  "coordinates": {
+   "system": "MNI152 (RAS, mm)",
+   "template": "MNI152 1 mm (FSL)",
+   "left": [
+    -10,
+    -13,
+    -7
+   ],
+   "right": null,
+   "range": null,
+   "sd": null,
+   "sideBasis": "Right side flipped to the left by the source"
+  },
+  "acpc": null,
+  "measurement": {
+   "type": "Outcome map peak",
+   "description": "Maximum-effect voxel of the combined rigidity, bradykinesia and tremor clusters"
+  },
+  "study": {
+   "type": "Retrospective voxel-based stimulation mapping",
+   "n": 20,
+   "population": "Advanced Parkinson's disease, bilateral STN-DBS"
+  },
+  "reference": "akram2017",
+  "original": null,
+  "anatomy": "Small lens-shaped nucleus between the zona incerta and the substantia nigra, medial to the internal capsule. Its dorsolateral part is sensorimotor, with associative and limbic territory towards the anteromedial tip.",
+  "rationale": "Tremor benefit clustered posterior, superior and lateral in the nucleus. Bradykinesia and rigidity benefit sat nearer its superior border.",
+  "notes": "The centre of gravity of the same cluster was −11, −14, −7. AC-PC equivalents given by the source: −9.5, −1, −3."
+ },
+ {
+  "id": "dbs-gpi-pd",
+  "modality": "DBS",
+  "abbr": "GPi",
+  "name": "Globus pallidus internus",
+  "structure": "Globus pallidus",
+  "condition": "Parkinson's disease",
+  "group": "Parkinson's disease",
+  "status": "labelled",
+  "statusNote": "US labelling covers bilateral STN or GPi stimulation for levodopa-responsive Parkinson's disease of at least 4 years' duration not adequately controlled by medication.",
+  "statusSource": "medtronic",
+  "coordinates": null,
+  "acpc": null,
+  "measurement": {
+   "type": "Unavailable",
+   "description": "No MNI coordinate verified for this indication"
+  },
+  "study": {
+   "type": "",
+   "n": null,
+   "population": ""
+  },
+  "reference": null,
+  "original": null,
+  "anatomy": "Internal segment of the pallidum and a main output nucleus of the basal ganglia. The motor territory is posterolateral. The optic tract lies below and the internal capsule lies medially and posteriorly.",
+  "rationale": "Labelled alternative to STN for motor complications of Parkinson's disease.",
+  "notes": "Coordinate unavailable. The dystonia landmarks are not reused here because they come from a different population."
+ },
+ {
+  "id": "dbs-stn-meige",
+  "modality": "DBS",
+  "abbr": "STN",
+  "name": "Subthalamic nucleus",
+  "structure": "Subthalamic nucleus",
+  "condition": "Meige syndrome",
+  "group": "Dystonia",
+  "status": "research",
+  "statusNote": "Investigational. No US device labelling for this target and condition was identified in the sources checked.",
+  "statusSource": null,
+  "coordinates": {
+   "system": "MNI152 (RAS, mm)",
+   "template": "MNI (version not stated in the abstract)",
+   "left": [
+    -12,
+    -13,
+    -6
+   ],
+   "right": [
+    12,
+    -13,
+    -6
+   ],
+   "range": null,
+   "sd": null,
+   "sideBasis": "± reported by the source (both sides)"
+  },
+  "acpc": null,
+  "measurement": {
+   "type": "Outcome map centre",
+   "description": "Centre of the optimal stimulation site"
+  },
+  "study": {
+   "type": "Retrospective two-centre cohort with validation cohort",
+   "n": 65,
+   "population": "Meige syndrome, bilateral STN-DBS (50 training, 15 validation)"
+  },
+  "reference": "zheng2026",
+  "original": null,
+  "anatomy": "Small lens-shaped nucleus between the zona incerta and the substantia nigra, medial to the internal capsule. Its dorsolateral part is sensorimotor, with associative and limbic territory towards the anteromedial tip.",
+  "rationale": "Best responses mapped to the dorsolateral sensorimotor STN, extending towards the associative subregion.",
+  "notes": "Coordinate read from the published abstract."
+ },
+ {
+  "id": "dbs-gpi-dyt",
+  "modality": "DBS",
+  "abbr": "GPi",
+  "name": "Globus pallidus internus",
+  "structure": "Globus pallidus",
+  "condition": "Cervical dystonia",
+  "group": "Dystonia",
+  "status": "labelled",
+  "statusNote": "US labelling covers bilateral GPi stimulation as an aid in chronic, intractable primary dystonia (generalized, segmental or cervical in adults; generalized from age 12).",
+  "statusSource": "medtronic",
+  "coordinates": {
+   "system": "MNI152 (RAS, mm)",
+   "template": "ICBM 152 nonlinear 6th generation symmetric",
+   "left": [
+    -21.3,
+    -8.1,
+    -4.6
+   ],
+   "right": [
+    21.9,
+    -7.3,
+    -5.1
+   ],
+   "range": null,
+   "sd": null,
+   "sideBasis": "Each side reported separately (Table 3)"
+  },
+  "acpc": null,
+  "measurement": {
+   "type": "Outcome map centre",
+   "description": "Centre of gravity of the dystonia improvement cluster"
+  },
+  "study": {
+   "type": "Observer-blinded comparison with descriptive stimulation mapping",
+   "n": 28,
+   "population": "Predominant cervical dystonia, bilateral GPi-DBS (28 of 29 with imaging)"
+  },
+  "reference": "mahlknecht2018",
+  "original": null,
+  "anatomy": "Internal segment of the pallidum and a main output nucleus of the basal ganglia. The motor territory is posterolateral. The optic tract lies below and the internal capsule lies medially and posteriorly.",
+  "rationale": "Greatest dystonia improvement projected to the posteroventrolateral GPi. A separate multicentre map (Reich et al., 2019; 87 datasets) also favoured the ventroposterior GPi and the white matter below it.",
+  "notes": "Left and right are independent published values and are not mirrored. In the same study, the clusters linked to bradykinesia and axial signs overlapped with this one."
+ },
+ {
+  "id": "dbs-gpi-dyt-child",
+  "modality": "DBS",
+  "abbr": "GPi",
+  "name": "Globus pallidus internus (paediatric)",
+  "structure": "Globus pallidus",
+  "condition": "Dystonia (genetic or idiopathic, childhood)",
+  "group": "Dystonia",
+  "status": "labelled",
+  "statusNote": "US labelling covers bilateral GPi stimulation as an aid in chronic, intractable primary dystonia (generalized, segmental or cervical in adults; generalized from age 12). Younger children fall outside this labelling.",
+  "statusSource": "medtronic",
+  "coordinates": {
+   "system": "MNI152 (RAS, mm)",
+   "template": "Reported as “MNI105 space” in the abstract",
+   "left": [
+    -23.0,
+    -10.5,
+    -3.5
+   ],
+   "right": null,
+   "range": null,
+   "sd": null,
+   "sideBasis": "Published with negative x; handling of the other side not stated in the abstract"
+  },
+  "acpc": null,
+  "measurement": {
+   "type": "Outcome map centre",
+   "description": "Centroid of the upper-quartile improvement volume"
+  },
+  "study": {
+   "type": "Retrospective probabilistic stimulation mapping",
+   "n": 31,
+   "population": "Children and young people with genetic or idiopathic dystonia"
+  },
+  "reference": "lumsden2022",
+  "original": null,
+  "anatomy": "Internal segment of the pallidum and a main output nucleus of the basal ganglia. The motor territory is posterolateral. The optic tract lies below and the internal capsule lies medially and posteriorly.",
+  "rationale": "Benefit concentrated in the posterior ventrolateral GPi. No such cluster was found in the 21 participants with cerebral palsy.",
+  "notes": "Coordinate read from the published abstract."
+ },
+ {
+  "id": "dbs-vim-et",
+  "modality": "DBS",
+  "abbr": "Vim",
+  "name": "Ventral intermediate nucleus",
+  "structure": "Ventral thalamus",
+  "condition": "Essential tremor",
+  "group": "Essential tremor",
+  "status": "labelled",
+  "statusNote": "US labelling covers unilateral Vim stimulation for disabling upper-extremity tremor in essential or parkinsonian tremor.",
+  "statusSource": "medtronic",
+  "coordinates": {
+   "system": "MNI152 (RAS, mm)",
+   "template": "MNI (as reported by Dirkx et al.)",
+   "left": [
+    -15.2,
+    -18.7,
+    -1.1
+   ],
+   "right": [
+    15.2,
+    -18.7,
+    -1.1
+   ],
+   "range": null,
+   "sd": null,
+   "sideBasis": "± reported by the source (both sides)"
+  },
+  "acpc": null,
+  "measurement": {
+   "type": "Tractography estimate",
+   "description": "Tractography-defined Vim in essential tremor"
+  },
+  "study": {
+   "type": "Tractography study, quoted by a later imaging study",
+   "n": null,
+   "population": "Patients with essential tremor in the tractography cohort of Sammartino et al."
+  },
+  "reference": "dirkx2017",
+  "original": "sammartino2016",
+  "anatomy": "Cerebellar-receiving motor thalamus. The sensory nucleus (Vc) lies behind it, the internal capsule laterally, and the zona incerta and posterior subthalamic area below.",
+  "rationale": "Tracking the pyramidal tract and medial lemniscus gives the lateral and posterior borders of Vim, which T1 images do not show.",
+  "notes": "MNI values are those quoted by Dirkx et al. (2017) for the method of Sammartino et al. (2016). This is an anatomical estimate, not an electrode position."
+ },
+ {
+  "id": "dbs-vim-et-contacts",
+  "modality": "DBS",
+  "abbr": "Vim",
+  "name": "Ventral intermediate nucleus (contacts)",
+  "structure": "Ventral thalamus",
+  "condition": "Essential tremor",
+  "group": "Essential tremor",
+  "status": "labelled",
+  "statusNote": "US labelling covers unilateral Vim stimulation for disabling upper-extremity tremor in essential or parkinsonian tremor.",
+  "statusSource": "medtronic",
+  "coordinates": {
+   "system": "MNI152 (RAS, mm)",
+   "template": "ICBM 2009b nonlinear asymmetric",
+   "left": [
+    -13.05,
+    -18.38,
+    -2.01
+   ],
+   "right": [
+    13.05,
+    -18.38,
+    -2.01
+   ],
+   "range": null,
+   "sd": [
+    0.96,
+    0.8,
+    0.64
+   ],
+   "sideBasis": "± reported by the source (both sides)"
+  },
+  "acpc": null,
+  "measurement": {
+   "type": "Active contacts (converted)",
+   "description": "Mean effective contact, converted from AC-PC"
+  },
+  "study": {
+   "type": "Conversion of a published surgical series",
+   "n": 37,
+   "population": "Essential tremor series of Papavassiliou et al. (2004)"
+  },
+  "reference": "horn2017",
+  "original": null,
+  "anatomy": "Cerebellar-receiving motor thalamus. The sensory nucleus (Vc) lies behind it, the internal capsule laterally, and the zona incerta and posterior subthalamic area below.",
+  "rationale": "Places a large surgical series in a common space so it can be compared with atlases and connectomes.",
+  "notes": "Converted from published AC-PC coordinates into MNI space by Horn et al. using an age-matched imaging sample; SD describes the conversion, not patient outcome."
+ },
+ {
+  "id": "dbs-psa-et",
+  "modality": "DBS",
+  "abbr": "PSA / ZI",
+  "name": "Posterior subthalamic area and zona incerta",
+  "structure": "Subthalamic region",
+  "condition": "Essential tremor",
+  "group": "Essential tremor",
+  "status": "research",
+  "statusNote": "Investigational target name. US labelling for tremor names the Vim thalamus.",
+  "statusSource": "medtronic",
+  "coordinates": null,
+  "acpc": null,
+  "measurement": {
+   "type": "Unavailable",
+   "description": "Connectomic sweet spot described in words"
+  },
+  "study": {
+   "type": "Normative connectome analysis",
+   "n": 36,
+   "population": "Essential tremor, thalamic DBS"
+  },
+  "reference": "alfatly2019",
+  "original": null,
+  "anatomy": "White matter behind and medial to the STN and below Vim. The dentato-rubro-thalamic tract crosses it.",
+  "rationale": "The multimodal sweet spot lay in the posterior subthalamic area, reaching the lower borders of Vim and sensory thalamus.",
+  "notes": "Coordinate unavailable. The numbers used by other atlases could not be confirmed in the text of the article, so no point is plotted."
+ },
+ {
+  "id": "dbs-vo",
+  "modality": "DBS",
+  "abbr": "Voa / Vop",
+  "name": "Ventralis oralis anterior and posterior (ventralis oralis complex)",
+  "structure": "Ventral thalamus",
+  "condition": "Tremor and dystonia",
+  "group": "Dystonia",
+  "status": "research",
+  "statusNote": "Investigational. No US device labelling for this target and condition was identified in the sources checked.",
+  "statusSource": null,
+  "coordinates": null,
+  "acpc": null,
+  "measurement": {
+   "type": "Unavailable",
+   "description": "No MNI coordinate verified"
+  },
+  "study": {
+   "type": "",
+   "n": null,
+   "population": ""
+  },
+  "reference": null,
+  "original": null,
+  "anatomy": "Pallidal-receiving motor thalamus immediately in front of Vim. Voa is anterior and Vop is posterior.",
+  "rationale": "Studied as an alternative or added thalamic target where tremor and dystonia overlap.",
+  "notes": "Coordinate unavailable. No MNI value for these nuclei was verified in the literature search for this version."
+ },
+ {
+  "id": "dbs-gpe",
+  "modality": "DBS",
+  "abbr": "GPe",
+  "name": "Globus pallidus externus",
+  "structure": "Globus pallidus",
+  "condition": "Investigational applications",
+  "group": "Other investigational",
+  "status": "research",
+  "statusNote": "Investigational. No US device labelling for this target and condition was identified in the sources checked.",
+  "statusSource": null,
+  "coordinates": null,
+  "acpc": null,
+  "measurement": {
+   "type": "Unavailable",
+   "description": "No MNI coordinate verified"
+  },
+  "study": {
+   "type": "",
+   "n": null,
+   "population": ""
+  },
+  "reference": null,
+  "original": null,
+  "anatomy": "External segment of the pallidum, lateral to the GPi and medial to the putamen.",
+  "rationale": "Studied for its reciprocal links with the STN and striatum.",
+  "notes": "Coordinate unavailable. The pallidum mesh in this atlas joins GPe and GPi and cannot separate them."
+ },
+ {
+  "id": "dbs-ppn-fog",
+  "modality": "DBS",
+  "abbr": "PPN",
+  "name": "Pedunculopontine nucleus region",
+  "structure": "Brainstem",
+  "condition": "Parkinson's disease with freezing of gait",
+  "group": "Parkinson's disease",
+  "status": "research",
+  "statusNote": "Investigational. No US device labelling for this target and condition was identified in the sources checked.",
+  "statusSource": null,
+  "coordinates": {
+   "system": "MNI152 (RAS, mm)",
+   "template": "MNI space, reported relative to the anterior commissure",
+   "left": [
+    -7.1,
+    -32,
+    -22
+   ],
+   "right": [
+    7.1,
+    -32,
+    -22
+   ],
+   "range": null,
+   "sd": null,
+   "sideBasis": "Average laterality from midline, bilateral implants"
+  },
+  "acpc": null,
+  "measurement": {
+   "type": "Stimulation site (mean)",
+   "description": "Average stimulation site"
+  },
+  "study": {
+   "type": "Controlled gait study",
+   "n": 7,
+   "population": "Parkinson's disease with severe freezing of gait"
+  },
+  "reference": "thevathasan2012",
+  "original": null,
+  "anatomy": "Cholinergic cell group in the dorsolateral tegmentum of the pons and midbrain, without a clear border on T1 images.",
+  "rationale": "Part of the mesencephalic locomotor region, studied for gait freezing that does not respond to medication.",
+  "notes": "The source gives these values relative to the anterior commissure. In MNI space the commissure is not exactly at the origin, so the plotted point is approximate by a few millimetres. No correction was applied."
+ },
+ {
+  "id": "dbs-ant-epi",
+  "modality": "DBS",
+  "abbr": "ANT",
+  "name": "Anterior nucleus of the thalamus",
+  "structure": "Anterior thalamus",
+  "condition": "Drug-resistant focal epilepsy",
+  "group": "Epilepsy",
+  "status": "labelled",
+  "statusNote": "US labelling covers bilateral ANT stimulation as adjunctive therapy in adults with partial-onset seizures refractory to three or more antiepileptic medications.",
+  "statusSource": "medtronic",
+  "coordinates": {
+   "system": "MNI152 (RAS, mm)",
+   "template": "MNI152 via Lead-DBS",
+   "left": null,
+   "right": null,
+   "range": {
+    "x": [
+     3.8,
+     5.85
+    ],
+    "y": [
+     -6.35,
+     -2.1
+    ],
+    "z": [
+     6.2,
+     10.1
+    ]
+   },
+   "sd": null,
+   "sideBasis": "Absolute x range given by the source, shown on both sides"
+  },
+  "acpc": null,
+  "measurement": {
+   "type": "Published range",
+   "description": "Region of contacts linked to response (HELIA)"
+  },
+  "study": {
+   "type": "Retrospective contact analysis",
+   "n": 14,
+   "population": "Drug-resistant epilepsy, bilateral ANT-DBS"
+  },
+  "reference": "costa2022",
+  "original": null,
+  "anatomy": "Rostral thalamic nucleus that bulges into the lateral ventricle and receives the mammillothalamic tract.",
+  "rationale": "Relay in the limbic circuit of Papez. Responders had more contacts in the anteroventral nucleus near the mammillothalamic junction.",
+  "notes": "The source publishes a box, not a point. The marker is the geometric centre of that box, calculated by this atlas for navigation only."
+ },
+ {
+  "id": "dbs-cm-lgs",
+  "modality": "DBS",
+  "abbr": "CM-Pf",
+  "name": "Centromedian region and adjacent ventral lateral nucleus",
+  "structure": "Intralaminar thalamus",
+  "condition": "Lennox-Gastaut syndrome",
+  "group": "Epilepsy",
+  "status": "research",
+  "statusNote": "Investigational. No US device labelling for this target and condition was identified in the sources checked.",
+  "statusSource": null,
+  "coordinates": {
+   "system": "MNI152 (RAS, mm)",
+   "template": "ICBM 2009b nonlinear asymmetric",
+   "left": [
+    -12.87,
+    -17.2,
+    0.91
+   ],
+   "right": null,
+   "range": null,
+   "sd": null,
+   "sideBasis": "Right side flipped to the left by the source"
+  },
+  "acpc": null,
+  "measurement": {
+   "type": "Outcome map centre",
+   "description": "Mean of three sweet-spot centres (diary, EEG, combined)"
+  },
+  "study": {
+   "type": "Probabilistic mapping of a randomized trial (ESTEL)",
+   "n": 19,
+   "population": "Lennox-Gastaut syndrome, bilateral CM-DBS (17 with EEG outcomes)"
+  },
+  "reference": "warren2022",
+  "original": null,
+  "anatomy": "Largest intralaminar complex, medial to the ventral posterior nuclei. It projects to striatum and has widespread cortical links.",
+  "rationale": "Benefit was greatest at the anterior and inferolateral border of CM, extending into the ventral lateral nucleus.",
+  "notes": "Two of the three sweet-spot centres fall outside CM itself, in the ventral lateral nucleus. Do not read this point as the centre of CM."
+ },
+ {
+  "id": "dbs-cm-ts",
+  "modality": "DBS",
+  "abbr": "CM / Voi",
+  "name": "Centromedian, periventricular and ventro-oral internus thalamus",
+  "structure": "Intralaminar thalamus",
+  "condition": "Tourette syndrome",
+  "group": "Other investigational",
+  "status": "research",
+  "statusNote": "Investigational. No US device labelling for this target and condition was identified in the sources checked.",
+  "statusSource": null,
+  "coordinates": {
+   "system": "MNI152 (RAS, mm)",
+   "template": "ICBM 2009b nonlinear asymmetric",
+   "left": [
+    -5.54,
+    -15.81,
+    -3.25
+   ],
+   "right": [
+    5.54,
+    -15.81,
+    -3.25
+   ],
+   "range": null,
+   "sd": [
+    1.15,
+    1.05,
+    0.5
+   ],
+   "sideBasis": "± reported by the source (both sides)"
+  },
+  "acpc": null,
+  "measurement": {
+   "type": "Active contacts (converted)",
+   "description": "Mean target, converted from AC-PC"
+  },
+  "study": {
+   "type": "Conversion of a published surgical series",
+   "n": 8,
+   "population": "Tourette syndrome series of Ackermans et al. (2011)"
+  },
+  "reference": "horn2017",
+  "original": null,
+  "anatomy": "Junction of the centromedian nucleus, periventricular substance and ventro-oral internal nucleus in the medial thalamus.",
+  "rationale": "Medial thalamic stimulation has been studied for severe, refractory tics.",
+  "notes": "Converted from published AC-PC coordinates into MNI space by Horn et al. using an age-matched imaging sample; SD describes the conversion, not patient outcome."
+ },
+ {
+  "id": "dbs-alic-ocd",
+  "modality": "DBS",
+  "abbr": "ALIC",
+  "name": "Anterior limb of the internal capsule",
+  "structure": "Internal capsule",
+  "condition": "Obsessive-compulsive disorder",
+  "group": "Obsessive-compulsive disorder",
+  "status": "humanitarian",
+  "statusNote": "US Humanitarian Device Exemption for bilateral stimulation of the anterior limb of the internal capsule in chronic, severe, treatment-resistant adult OCD. Effectiveness for this use has not been demonstrated.",
+  "statusSource": "medtronic",
+  "coordinates": {
+   "system": "MNI152 (RAS, mm)",
+   "template": "MNI (Li et al., Table 2)",
+   "left": [
+    -13.84,
+    5.17,
+    -5.04
+   ],
+   "right": [
+    13.84,
+    5.17,
+    -5.04
+   ],
+   "range": null,
+   "sd": null,
+   "sideBasis": "± reported by the source (both sides)"
+  },
+  "acpc": null,
+  "measurement": {
+   "type": "Electrode tip",
+   "description": "Mean electrode tip, converted from the literature"
+  },
+  "study": {
+   "type": "Literature target converted to MNI",
+   "n": 6,
+   "population": "Cohort of Nuttin et al., as cited in Table 2"
+  },
+  "reference": "li2020",
+  "original": null,
+  "anatomy": "White matter between the caudate head and the lentiform nucleus. It carries fronto-thalamic and fronto-subthalamic fibres and meets the ventral striatum at its lower edge.",
+  "rationale": "Targets fronto-thalamic fibres implicated in OCD circuits.",
+  "notes": "Li et al. converted this literature target into MNI space (Table 2). Stimulation may have been delivered above the tip."
+ },
+ {
+  "id": "dbs-vcvs-ocd",
+  "modality": "DBS",
+  "abbr": "VC/VS",
+  "name": "Ventral capsule / ventral striatum",
+  "structure": "Internal capsule",
+  "condition": "Obsessive-compulsive disorder",
+  "group": "Obsessive-compulsive disorder",
+  "status": "research",
+  "statusNote": "Investigational under this target name. The US humanitarian exemption names the anterior limb of the internal capsule.",
+  "statusSource": "medtronic",
+  "coordinates": {
+   "system": "MNI152 (RAS, mm)",
+   "template": "MNI (Li et al., Table 2)",
+   "left": [
+    -7.92,
+    5.51,
+    -9.01
+   ],
+   "right": [
+    7.92,
+    5.51,
+    -9.01
+   ],
+   "range": null,
+   "sd": null,
+   "sideBasis": "± reported by the source (both sides)"
+  },
+  "acpc": null,
+  "measurement": {
+   "type": "Electrode tip",
+   "description": "Mean electrode tip, converted from the literature"
+  },
+  "study": {
+   "type": "Literature target converted to MNI",
+   "n": 1,
+   "population": "Cohort of Tsai et al., as cited in Table 2"
+  },
+  "reference": "li2020",
+  "original": null,
+  "anatomy": "White matter between the caudate head and the lentiform nucleus. It carries fronto-thalamic and fronto-subthalamic fibres and meets the ventral striatum at its lower edge.",
+  "rationale": "Lower capsular fibres and adjacent ventral striatum.",
+  "notes": "Li et al. converted this literature target into MNI space (Table 2). Stimulation may have been delivered above the tip. Based on a single patient."
+ },
+ {
+  "id": "dbs-nac-ocd",
+  "modality": "DBS",
+  "abbr": "NAc",
+  "name": "Nucleus accumbens",
+  "structure": "Ventral striatum",
+  "condition": "Obsessive-compulsive disorder",
+  "group": "Obsessive-compulsive disorder",
+  "status": "research",
+  "statusNote": "Investigational. No US device labelling for this target and condition was identified in the sources checked.",
+  "statusSource": null,
+  "coordinates": {
+   "system": "MNI152 (RAS, mm)",
+   "template": "MNI (Li et al., Table 2)",
+   "left": [
+    -6.98,
+    3.69,
+    -10.55
+   ],
+   "right": [
+    6.98,
+    3.69,
+    -10.55
+   ],
+   "range": null,
+   "sd": null,
+   "sideBasis": "± reported by the source (both sides)"
+  },
+  "acpc": null,
+  "measurement": {
+   "type": "Electrode tip",
+   "description": "Mean electrode tip, converted from the literature"
+  },
+  "study": {
+   "type": "Literature target converted to MNI",
+   "n": 4,
+   "population": "Cohort of Sturm et al., as cited in Table 2"
+  },
+  "reference": "li2020",
+  "original": null,
+  "anatomy": "Ventral striatal nucleus where the caudate head and putamen join, below the anterior limb of the internal capsule.",
+  "rationale": "Reward and limbic striatal node studied in OCD, addiction and depression.",
+  "notes": "Li et al. converted this literature target into MNI space (Table 2). Stimulation may have been delivered above the tip."
+ },
+ {
+  "id": "dbs-bnst-ocd",
+  "modality": "DBS",
+  "abbr": "BNST",
+  "name": "Bed nucleus of the stria terminalis",
+  "structure": "Basal forebrain",
+  "condition": "Obsessive-compulsive disorder",
+  "group": "Obsessive-compulsive disorder",
+  "status": "research",
+  "statusNote": "Investigational. No US device labelling for this target and condition was identified in the sources checked.",
+  "statusSource": null,
+  "coordinates": {
+   "system": "MNI152 (RAS, mm)",
+   "template": "MNI (Li et al., Table 2)",
+   "left": [
+    -6.33,
+    1.39,
+    -4.87
+   ],
+   "right": [
+    6.33,
+    1.39,
+    -4.87
+   ],
+   "range": null,
+   "sd": null,
+   "sideBasis": "± reported by the source (both sides)"
+  },
+  "acpc": null,
+  "measurement": {
+   "type": "Electrode tip",
+   "description": "Mean electrode tip, converted from the literature"
+  },
+  "study": {
+   "type": "Literature target converted to MNI",
+   "n": 4,
+   "population": "Cohort of Nuttin et al., as cited in Table 2"
+  },
+  "reference": "li2020",
+  "original": null,
+  "anatomy": "Small basal forebrain nucleus around the anterior commissure, next to the capsule and accumbens.",
+  "rationale": "Part of the extended amygdala, studied for anxiety and compulsive symptoms.",
+  "notes": "Li et al. converted this literature target into MNI space (Table 2). Stimulation may have been delivered above the tip."
+ },
+ {
+  "id": "dbs-stn-ocd",
+  "modality": "DBS",
+  "abbr": "STN",
+  "name": "Subthalamic nucleus (anteromedial)",
+  "structure": "Subthalamic nucleus",
+  "condition": "Obsessive-compulsive disorder",
+  "group": "Obsessive-compulsive disorder",
+  "status": "research",
+  "statusNote": "Investigational. No US device labelling for this target and condition was identified in the sources checked.",
+  "statusSource": null,
+  "coordinates": {
+   "system": "MNI152 (RAS, mm)",
+   "template": "MNI (Li et al., Table 2)",
+   "left": [
+    -11.3,
+    -9.9,
+    -7.81
+   ],
+   "right": [
+    11.3,
+    -9.9,
+    -7.81
+   ],
+   "range": null,
+   "sd": null,
+   "sideBasis": "± reported by the source (both sides)"
+  },
+  "acpc": null,
+  "measurement": {
+   "type": "Electrode tip",
+   "description": "Mean electrode tip, converted from the literature"
+  },
+  "study": {
+   "type": "Literature target converted to MNI",
+   "n": 8,
+   "population": "Cohort of Mallet et al., as cited in Table 2"
+  },
+  "reference": "li2020",
+  "original": null,
+  "anatomy": "Small lens-shaped nucleus between the zona incerta and the substantia nigra, medial to the internal capsule. Its dorsolateral part is sensorimotor, with associative and limbic territory towards the anteromedial tip.",
+  "rationale": "Associative and limbic STN lies anterior and medial to the motor target used in Parkinson's disease.",
+  "notes": "Li et al. converted this literature target into MNI space (Table 2). Stimulation may have been delivered above the tip."
+ },
+ {
+  "id": "dbs-amgpi-ocd",
+  "modality": "DBS",
+  "abbr": "amGPi",
+  "name": "Anteromedial globus pallidus internus",
+  "structure": "Globus pallidus",
+  "condition": "Obsessive-compulsive disorder",
+  "group": "Obsessive-compulsive disorder",
+  "status": "research",
+  "statusNote": "Investigational. No US device labelling for this target and condition was identified in the sources checked.",
+  "statusSource": null,
+  "coordinates": {
+   "system": "MNI152 (RAS, mm)",
+   "template": "MNI (Li et al., Table 2)",
+   "left": [
+    -15.66,
+    -1.41,
+    -8.22
+   ],
+   "right": [
+    15.66,
+    -1.41,
+    -8.22
+   ],
+   "range": null,
+   "sd": null,
+   "sideBasis": "± reported by the source (both sides)"
+  },
+  "acpc": null,
+  "measurement": {
+   "type": "Electrode tip",
+   "description": "Mean electrode tip, converted from the literature"
+  },
+  "study": {
+   "type": "Literature target converted to MNI",
+   "n": 4,
+   "population": "Cohort of Nair et al., as cited in Table 2"
+  },
+  "reference": "li2020",
+  "original": null,
+  "anatomy": "Internal segment of the pallidum and a main output nucleus of the basal ganglia. The motor territory is posterolateral. The optic tract lies below and the internal capsule lies medially and posteriorly.",
+  "rationale": "Limbic pallidum, in front of the motor target used in dystonia.",
+  "notes": "Li et al. converted this literature target into MNI space (Table 2). Stimulation may have been delivered above the tip. The four patients had Tourette syndrome with prominent obsessive-compulsive symptoms."
+ },
+ {
+  "id": "dbs-slmfb-ocd",
+  "modality": "DBS",
+  "abbr": "slMFB",
+  "name": "Superolateral medial forebrain bundle",
+  "structure": "Subthalamic region",
+  "condition": "Obsessive-compulsive disorder",
+  "group": "Obsessive-compulsive disorder",
+  "status": "research",
+  "statusNote": "Investigational. No US device labelling for this target and condition was identified in the sources checked.",
+  "statusSource": null,
+  "coordinates": {
+   "system": "MNI152 (RAS, mm)",
+   "template": "MNI (Li et al., Table 2)",
+   "left": [
+    -8.35,
+    -13.64,
+    -7.0
+   ],
+   "right": [
+    8.35,
+    -13.64,
+    -7.0
+   ],
+   "range": null,
+   "sd": null,
+   "sideBasis": "± reported by the source (both sides)"
+  },
+  "acpc": null,
+  "measurement": {
+   "type": "Active contacts (converted)",
+   "description": "Mean active contacts, converted from the literature"
+  },
+  "study": {
+   "type": "Literature target converted to MNI",
+   "n": 2,
+   "population": "Cohort of Coenen et al., as cited in Table 2"
+  },
+  "reference": "li2020",
+  "original": null,
+  "anatomy": "Fibre pathway linking the ventral tegmental area with prefrontal cortex, running just medial to the STN.",
+  "rationale": "Studied as a shared pathway of reward-related targets.",
+  "notes": "Li et al. converted this literature target into MNI space (Table 2). Based on two patients."
+ },
+ {
+  "id": "dbs-itp-ocd",
+  "modality": "DBS",
+  "abbr": "ITP",
+  "name": "Inferior thalamic peduncle",
+  "structure": "Thalamic white matter",
+  "condition": "Obsessive-compulsive disorder",
+  "group": "Obsessive-compulsive disorder",
+  "status": "research",
+  "statusNote": "Investigational. No US device labelling for this target and condition was identified in the sources checked.",
+  "statusSource": null,
+  "coordinates": {
+   "system": "MNI152 (RAS, mm)",
+   "template": "MNI (Li et al., Table 2)",
+   "left": [
+    -6.92,
+    -1.84,
+    -5.13
+   ],
+   "right": [
+    6.92,
+    -1.84,
+    -5.13
+   ],
+   "range": null,
+   "sd": null,
+   "sideBasis": "± reported by the source (both sides)"
+  },
+  "acpc": null,
+  "measurement": {
+   "type": "Electrode tip",
+   "description": "Mean electrode tip, converted from the literature"
+  },
+  "study": {
+   "type": "Literature target converted to MNI",
+   "n": 5,
+   "population": "Cohort of Lee et al., as cited in Table 2"
+  },
+  "reference": "li2020",
+  "original": null,
+  "anatomy": "Fibre bundle joining the thalamus with orbitofrontal cortex, behind the anterior commissure.",
+  "rationale": "Studied for its link between thalamus and orbitofrontal cortex.",
+  "notes": "Li et al. converted this literature target into MNI space (Table 2). Stimulation may have been delivered above the tip."
+ },
+ {
+  "id": "dbs-scc-trd",
+  "modality": "DBS",
+  "abbr": "SCC",
+  "name": "Subcallosal cingulate",
+  "structure": "Cingulate white matter",
+  "condition": "Treatment-resistant depression",
+  "group": "Other investigational",
+  "status": "research",
+  "statusNote": "Investigational. No US device labelling for this target and condition was identified in the sources checked.",
+  "statusSource": null,
+  "coordinates": {
+   "system": "MNI152 (RAS, mm)",
+   "template": "ICBM 2009b nonlinear asymmetric",
+   "left": [
+    -7.35,
+    23.75,
+    -11.6
+   ],
+   "right": [
+    7.35,
+    23.75,
+    -11.6
+   ],
+   "range": null,
+   "sd": [
+    0.95,
+    2.14,
+    1.79
+   ],
+   "sideBasis": "± reported by the source (both sides)"
+  },
+  "acpc": null,
+  "measurement": {
+   "type": "Active contacts (converted)",
+   "description": "Mean target, converted from AC-PC"
+  },
+  "study": {
+   "type": "Conversion of a published surgical series",
+   "n": 20,
+   "population": "Treatment-resistant depression series of Hamani et al. (2009)"
+  },
+  "reference": "horn2017",
+  "original": null,
+  "anatomy": "White and grey matter below the genu of the corpus callosum.",
+  "rationale": "Node where frontal, cingulate and limbic pathways converge.",
+  "notes": "Converted from published AC-PC coordinates into MNI space by Horn et al. using an age-matched imaging sample; SD describes the conversion, not patient outcome."
+ },
+ {
+  "id": "dbs-fornix-ad",
+  "modality": "DBS",
+  "abbr": "Fornix",
+  "name": "Fornix",
+  "structure": "Limbic white matter",
+  "condition": "Alzheimer's disease",
+  "group": "Other investigational",
+  "status": "research",
+  "statusNote": "Investigational. No US device labelling for this target and condition was identified in the sources checked.",
+  "statusSource": null,
+  "coordinates": {
+   "system": "MNI152 (RAS, mm)",
+   "template": "ICBM 2009b nonlinear asymmetric",
+   "left": [
+    -4.94,
+    -1.52,
+    -13.98
+   ],
+   "right": [
+    4.94,
+    -1.52,
+    -13.98
+   ],
+   "range": null,
+   "sd": [
+    0.47,
+    1.06,
+    0.75
+   ],
+   "sideBasis": "± reported by the source (both sides)"
+  },
+  "acpc": null,
+  "measurement": {
+   "type": "Active contacts (converted)",
+   "description": "Mean target, converted from AC-PC"
+  },
+  "study": {
+   "type": "Conversion of a published surgical series",
+   "n": 42,
+   "population": "Alzheimer's disease series of Ponce et al. (2015)"
+  },
+  "reference": "horn2017",
+  "original": null,
+  "anatomy": "Main output tract of the hippocampus. Its columns descend beside the third ventricle to the mammillary bodies.",
+  "rationale": "Studied as a way to modulate the memory circuit.",
+  "notes": "Converted from published AC-PC coordinates into MNI space by Horn et al. using an age-matched imaging sample; SD describes the conversion, not patient outcome."
+ },
+ {
+  "id": "dbs-vta-ch",
+  "modality": "DBS",
+  "abbr": "VTA",
+  "name": "Lateral ventral tegmental area",
+  "structure": "Midbrain tegmentum",
+  "condition": "Refractory chronic cluster headache",
+  "group": "Other investigational",
+  "status": "research",
+  "statusNote": "Investigational. No US device labelling for this target and condition was identified in the sources checked.",
+  "statusSource": null,
+  "coordinates": {
+   "system": "MNI152 (RAS, mm)",
+   "template": "MNI (version not stated in the abstract)",
+   "left": [
+    -9,
+    -10.6,
+    -3.5
+   ],
+   "right": [
+    9,
+    -10.6,
+    -3.5
+   ],
+   "range": null,
+   "sd": null,
+   "sideBasis": "± reported by the source (both sides)"
+  },
+  "acpc": null,
+  "measurement": {
+   "type": "Outcome map centre",
+   "description": "Centre of mass of the sweet spot"
+  },
+  "study": {
+   "type": "Retrospective case series",
+   "n": 14,
+   "population": "Refractory chronic cluster headache"
+  },
+  "reference": "aibar2025",
+  "original": null,
+  "anatomy": "Midbrain tegmentum near the red nucleus and posterior hypothalamus.",
+  "rationale": "The posterior hypothalamic and ventral tegmental region has been linked to cluster headache attacks.",
+  "notes": "Region name is the one used by the source. Coordinate read from the published abstract."
+ },
+ {
+  "id": "fus-vim-et",
+  "modality": "FUS",
+  "abbr": "Vim",
+  "name": "Ventral intermediate nucleus thalamotomy",
+  "structure": "Ventral thalamus",
+  "condition": "Essential tremor",
+  "group": "Essential tremor",
+  "status": "labelled",
+  "statusNote": "FDA approval P150038 (11 July 2016) covers unilateral thalamotomy for medication-refractory essential tremor from age 22. A staged second side was added on 8 December 2022 (S022), at least 9 months after the first.",
+  "statusSource": "fda-fus",
+  "coordinates": {
+   "system": "MNI152 (RAS, mm)",
+   "template": "MNI",
+   "left": [
+    -12.4,
+    -17.5,
+    -1.7
+   ],
+   "right": null,
+   "range": null,
+   "sd": null,
+   "sideBasis": "Published for the left hemisphere (negative x)"
+  },
+  "acpc": null,
+  "measurement": {
+   "type": "Lesion outcome map",
+   "description": "Tremor sweet spot from voxel-wise lesion mapping at 6 months"
+  },
+  "study": {
+   "type": "Single-centre probabilistic lesion mapping",
+   "n": 54,
+   "population": "Essential tremor, treated 2019–2025, Bonn"
+  },
+  "reference": "krauss2025",
+  "original": null,
+  "anatomy": "Cerebellar-receiving motor thalamus. The sensory nucleus (Vc) lies behind it, the internal capsule laterally, and the zona incerta and posterior subthalamic area below.",
+  "rationale": "Mean tremor improvement was 68.8% at 6 months. The sweet spot overlapped the maps for paresthesia and dyskinesia.",
+  "notes": "Functional ability (FTM-C) sweet spot: −15, −18.2, −2.8. These points should not be read as strict anatomical boundaries. The authors call for multicentre validation."
+ },
+ {
+  "id": "fus-vim-tdpd",
+  "modality": "FUS",
+  "abbr": "Vim",
+  "name": "Ventral intermediate nucleus thalamotomy",
+  "structure": "Ventral thalamus",
+  "condition": "Tremor-dominant Parkinson's disease",
+  "group": "Parkinson's disease",
+  "status": "labelled",
+  "statusNote": "FDA approval P150038/S006 (16 December 2018) covers unilateral Vim thalamotomy for medication-refractory tremor in tremor-dominant Parkinson's disease from age 30.",
+  "statusSource": "fda-fus",
+  "coordinates": {
+   "system": "MNI152 (RAS, mm)",
+   "template": "MNI",
+   "left": [
+    -13.4,
+    -19.8,
+    -3.0
+   ],
+   "right": null,
+   "range": null,
+   "sd": null,
+   "sideBasis": "Published for the left hemisphere (negative x)"
+  },
+  "acpc": null,
+  "measurement": {
+   "type": "Lesion outcome map",
+   "description": "Tremor sweet spot from voxel-wise lesion mapping at 6 months"
+  },
+  "study": {
+   "type": "Single-centre probabilistic lesion mapping",
+   "n": 27,
+   "population": "Tremor-dominant Parkinson's disease, treated 2019–2025, Bonn"
+  },
+  "reference": "krauss2025",
+  "original": null,
+  "anatomy": "Cerebellar-receiving motor thalamus. The sensory nucleus (Vc) lies behind it, the internal capsule laterally, and the zona incerta and posterior subthalamic area below.",
+  "rationale": "Mean tremor improvement was 37.0% at 6 months.",
+  "notes": "The authors note that an earlier study found greater benefit at a more anterior and dorsal site. Compare with the Vim/Vop landmark of Cheyuo et al. These points should not be read as strict anatomical boundaries. The authors call for multicentre validation."
+ },
+ {
+  "id": "fus-vimvop-tdpd",
+  "modality": "FUS",
+  "abbr": "Vim/Vop",
+  "name": "Vim and ventralis oralis posterior border thalamotomy",
+  "structure": "Ventral thalamus",
+  "condition": "Tremor-dominant Parkinson's disease",
+  "group": "Parkinson's disease",
+  "status": "labelled",
+  "statusNote": "FDA approval P150038/S006 (16 December 2018) covers unilateral Vim thalamotomy for medication-refractory tremor in tremor-dominant Parkinson's disease from age 30.",
+  "statusSource": "fda-fus",
+  "coordinates": {
+   "system": "MNI152 (RAS, mm)",
+   "template": "MNI",
+   "left": [
+    -13.5,
+    -15.0,
+    1.5
+   ],
+   "right": null,
+   "range": null,
+   "sd": null,
+   "sideBasis": "Published with negative x"
+  },
+  "acpc": null,
+  "measurement": {
+   "type": "Lesion outcome map",
+   "description": "Peak of the voxel-wise efficacy map"
+  },
+  "study": {
+   "type": "Multicentre retrospective lesion mapping with validation cohort",
+   "n": 32,
+   "population": "Tremor-dominant Parkinson's disease (plus 9 for validation)"
+  },
+  "reference": "cheyuo2024",
+  "original": null,
+  "anatomy": "Cerebellar-receiving motor thalamus. The sensory nucleus (Vc) lies behind it, the internal capsule laterally, and the zona incerta and posterior subthalamic area below.",
+  "rationale": "Peak improvement was 87% at this site, about 3.5 mm in front of and 3 mm above the essential tremor target.",
+  "notes": "Coordinate read from the published abstract. The essential tremor comparison cohort came from earlier work."
+ },
+ {
+  "id": "fus-stn-brady",
+  "modality": "FUS",
+  "abbr": "STN",
+  "name": "Subthalamotomy, bradykinesia sweet spot",
+  "structure": "Subthalamic nucleus",
+  "condition": "Parkinson's disease",
+  "group": "Parkinson's disease",
+  "status": "research",
+  "statusNote": "Investigational in the United States. The FDA approvals checked for this device cover thalamotomy, pallidotomy and pallidothalamic tractotomy, not subthalamotomy.",
+  "statusSource": "fda-fus",
+  "coordinates": {
+   "system": "MNI152 (RAS, mm)",
+   "template": "MNI152 NLIN 2009 asymmetric",
+   "left": [
+    -11.4,
+    -14.0,
+    -6.9
+   ],
+   "right": null,
+   "range": null,
+   "sd": null,
+   "sideBasis": "Published with negative x"
+  },
+  "acpc": null,
+  "measurement": {
+   "type": "Lesion outcome map",
+   "description": "Centre of mass of the bradykinesia sweet spot"
+  },
+  "study": {
+   "type": "Voxel-based lesion-symptom mapping",
+   "n": 39,
+   "population": "Parkinson's disease, unilateral focused ultrasound subthalamotomy"
+  },
+  "reference": "rodriguez2024",
+  "original": null,
+  "anatomy": "Small lens-shaped nucleus between the zona incerta and the substantia nigra, medial to the internal capsule. Its dorsolateral part is sensorimotor, with associative and limbic territory towards the anteromedial tip.",
+  "rationale": "The best site lay in the part of the STN connected to the supplementary motor area.",
+  "notes": "Lesions were planned from 12 mm lateral, 3 mm posterior and 3 mm below the midcommissural point (AC-PC), then adjusted to the patient. That planning value is not an MNI coordinate."
+ },
+ {
+  "id": "fus-stn-rigid",
+  "modality": "FUS",
+  "abbr": "STN",
+  "name": "Subthalamotomy, rigidity sweet spot",
+  "structure": "Subthalamic nucleus",
+  "condition": "Parkinson's disease",
+  "group": "Parkinson's disease",
+  "status": "research",
+  "statusNote": "Investigational in the United States. The FDA approvals checked for this device cover thalamotomy, pallidotomy and pallidothalamic tractotomy, not subthalamotomy.",
+  "statusSource": "fda-fus",
+  "coordinates": {
+   "system": "MNI152 (RAS, mm)",
+   "template": "MNI152 NLIN 2009 asymmetric",
+   "left": [
+    -13.4,
+    -14.4,
+    -6.7
+   ],
+   "right": null,
+   "range": null,
+   "sd": null,
+   "sideBasis": "Published with negative x"
+  },
+  "acpc": null,
+  "measurement": {
+   "type": "Lesion outcome map",
+   "description": "Centre of mass of the rigidity sweet spot"
+  },
+  "study": {
+   "type": "Voxel-based lesion-symptom mapping",
+   "n": 39,
+   "population": "Parkinson's disease, unilateral focused ultrasound subthalamotomy"
+  },
+  "reference": "rodriguez2024",
+  "original": null,
+  "anatomy": "Small lens-shaped nucleus between the zona incerta and the substantia nigra, medial to the internal capsule. Its dorsolateral part is sensorimotor, with associative and limbic territory towards the anteromedial tip.",
+  "rationale": "The best site lay within the supplementary motor area territory of the STN.",
+  "notes": "Lesions were planned from 12 mm lateral, 3 mm posterior and 3 mm below the midcommissural point (AC-PC), then adjusted to the patient. That planning value is not an MNI coordinate."
+ },
+ {
+  "id": "fus-stn-tremor",
+  "modality": "FUS",
+  "abbr": "STN",
+  "name": "Subthalamotomy, tremor sweet spot",
+  "structure": "Subthalamic nucleus",
+  "condition": "Parkinson's disease",
+  "group": "Parkinson's disease",
+  "status": "research",
+  "statusNote": "Investigational in the United States. The FDA approvals checked for this device cover thalamotomy, pallidotomy and pallidothalamic tractotomy, not subthalamotomy.",
+  "statusSource": "fda-fus",
+  "coordinates": {
+   "system": "MNI152 (RAS, mm)",
+   "template": "MNI152 NLIN 2009 asymmetric",
+   "left": [
+    -14.2,
+    -17.3,
+    -6.6
+   ],
+   "right": null,
+   "range": null,
+   "sd": null,
+   "sideBasis": "Published with negative x"
+  },
+  "acpc": null,
+  "measurement": {
+   "type": "Lesion outcome map",
+   "description": "Centre of mass of the tremor sweet spot"
+  },
+  "study": {
+   "type": "Voxel-based lesion-symptom mapping",
+   "n": 34,
+   "population": "Parkinson's disease, unilateral focused ultrasound subthalamotomy"
+  },
+  "reference": "rodriguez2024",
+  "original": null,
+  "anatomy": "Small lens-shaped nucleus between the zona incerta and the substantia nigra, medial to the internal capsule. Its dorsolateral part is sensorimotor, with associative and limbic territory towards the anteromedial tip.",
+  "rationale": "The best site was more posterior and lateral, in the part connected to primary motor cortex.",
+  "notes": "Lesions were planned from 12 mm lateral, 3 mm posterior and 3 mm below the midcommissural point (AC-PC), then adjusted to the patient. That planning value is not an MNI coordinate."
+ },
+ {
+  "id": "fus-gpi-pd",
+  "modality": "FUS",
+  "abbr": "GPi",
+  "name": "Pallidotomy",
+  "structure": "Globus pallidus",
+  "condition": "Parkinson's disease with motor complications",
+  "group": "Parkinson's disease",
+  "status": "labelled",
+  "statusNote": "FDA approval P150038/S014 (29 October 2021) covers unilateral pallidotomy in advanced Parkinson's disease with medication-refractory motor complications, from age 30.",
+  "statusSource": "fda-fus",
+  "coordinates": null,
+  "acpc": null,
+  "measurement": {
+   "type": "Unavailable",
+   "description": "No MNI coordinate verified"
+  },
+  "study": {
+   "type": "Thermometry and simulation study",
+   "n": 13,
+   "population": "Pallidotomy procedures in Parkinson's disease"
+  },
+  "reference": "miller2021",
+  "original": null,
+  "anatomy": "Internal segment of the pallidum and a main output nucleus of the basal ganglia. The motor territory is posterolateral. The optic tract lies below and the internal capsule lies medially and posteriorly.",
+  "rationale": "Lesions the motor pallidum. Its position away from the midline makes focusing less efficient than in thalamotomy.",
+  "notes": "Coordinate unavailable. DBS pallidal coordinates are not substituted, because an electrode site and a thermal lesion are different measurements."
+ },
+ {
+  "id": "fus-ptt-pd",
+  "modality": "FUS",
+  "abbr": "PTT",
+  "name": "Pallidothalamic tractotomy",
+  "structure": "Subthalamic region",
+  "condition": "Parkinson's disease with motor complications",
+  "group": "Parkinson's disease",
+  "status": "labelled",
+  "statusNote": "FDA approval P150038/S037 (3 July 2025) covers unilateral pallidothalamic tractotomy in advanced Parkinson's disease from age 30, with a staged second side at least 6 months later.",
+  "statusSource": "fda-ptt",
+  "coordinates": null,
+  "acpc": "Right: 9.0 mm anterior to PC, 8.0 mm lateral, at the AC-PC plane. Left: 11.0 mm anterior to PC, 9.0 mm lateral, 1.5 mm above the plane.",
+  "measurement": {
+   "type": "AC-PC only",
+   "description": "AC-PC planning target only"
+  },
+  "study": {
+   "type": "Case report",
+   "n": 1,
+   "population": "45-year-old with advanced Parkinson's disease, staged bilateral treatment"
+  },
+  "reference": "hori2026",
+  "original": null,
+  "anatomy": "Fibres leaving the pallidum through the fields of Forel towards the motor thalamus, between the STN and the thalamus.",
+  "rationale": "Interrupts pallidal outflow to the thalamus with a small lesion.",
+  "notes": "Not plotted. This atlas does not convert AC-PC values into MNI space."
+ }
+]

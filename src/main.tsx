@@ -1,0 +1,20 @@
+import { StrictMode, Component, type ReactNode } from 'react';
+import { createRoot } from 'react-dom/client';
+import '@fontsource/ibm-plex-sans/latin-400.css';
+import '@fontsource/ibm-plex-sans/latin-600.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import './index.css';
+import App from './App';
+import { useAtlas } from './store/atlas';
+
+class Boundary extends Component<{ children: ReactNode }, { error: Error | null }> {
+  state = { error: null as Error | null };
+  static getDerivedStateFromError(error: Error) { return { error }; }
+  render() {
+    return this.state.error
+      ? <div className="notice" role="alert"><p>The atlas stopped because of an unexpected error: {this.state.error.message}</p><button className="btn" onClick={() => location.reload()}>Reload</button></div>
+      : this.props.children;
+  }
+}
+if (import.meta.env.DEV || import.meta.env.VITE_TEST) (window as unknown as { atlas: unknown }).atlas = useAtlas;
+createRoot(document.getElementById('root')!).render(<StrictMode><Boundary><App /></Boundary></StrictMode>);
