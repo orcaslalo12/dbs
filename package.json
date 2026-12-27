@@ -1,7 +1,7 @@
 {
-  "name": "dbs-atlas",
-  "version": "1.0.0",
-  "description": "",
+  "name": "stereolens",
+  "version": "2.0.0",
+  "description": "Interactive atlas that compares deep brain stimulation and focused ultrasound targets on the MNI152 brain",
   "scripts": {
     "test": "vitest run",
     "dev": "vite",
@@ -11,10 +11,9 @@
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "dependencies": {
-    "@fontsource/ibm-plex-mono": "^6.0.0",
-    "@fontsource/ibm-plex-sans": "^6.0.0",
+    "@fontsource/schibsted-grotesk": "^6.0.0",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "react": "^19.3.1",

@@ -90,22 +90,34 @@
   "status": "labelled",
   "statusNote": "US labelling covers bilateral STN or GPi stimulation for levodopa-responsive Parkinson's disease of at least 4 years' duration not adequately controlled by medication.",
   "statusSource": "medtronic",
-  "coordinates": null,
+  "coordinates": {
+   "system": "MNI",
+   "template": "ICBM 2009b nonlinear asymmetric",
+   "left": [
+    -18.4,
+    -7.3,
+    -7.0
+   ],
+   "right": null,
+   "range": null,
+   "sd": null,
+   "sideBasis": "Right side flipped to the left by the source"
+  },
   "acpc": null,
   "measurement": {
-   "type": "Unavailable",
-   "description": "No MNI coordinate verified for this indication"
+   "type": "Outcome map centre",
+   "description": "Centre of gravity of the motor improvement sweet spot"
   },
   "study": {
-   "type": "",
-   "n": null,
-   "population": ""
+   "type": "Retrospective two-centre probabilistic stimulation mapping",
+   "n": 39,
+   "population": "Parkinson's disease, bilateral GPi-DBS"
   },
-  "reference": null,
+  "reference": "navratil2025",
   "original": null,
   "anatomy": "Internal segment of the pallidum and a main output nucleus of the basal ganglia. The motor territory is posterolateral. The optic tract lies below and the internal capsule lies medially and posteriorly.",
   "rationale": "Labelled alternative to STN for motor complications of Parkinson's disease.",
-  "notes": "Coordinate unavailable. The dystonia landmarks are not reused here because they come from a different population."
+  "notes": "Mean motor improvement in this cohort was 16% with wide variation, and 28% of patients worsened. Compare with the dystonia landmarks, which come from other populations."
  },
  {
   "id": "dbs-stn-meige",
@@ -338,22 +350,34 @@
   "status": "research",
   "statusNote": "Investigational target name. US labelling for tremor names the Vim thalamus.",
   "statusSource": "medtronic",
-  "coordinates": null,
+  "coordinates": {
+   "system": "MNI",
+   "template": "MNI (conversion reported by Chua et al., Table 3)",
+   "left": [
+    -11.8,
+    -17.9,
+    -6.5
+   ],
+   "right": null,
+   "range": null,
+   "sd": null,
+   "sideBasis": "Published with negative x"
+  },
   "acpc": null,
   "measurement": {
-   "type": "Unavailable",
-   "description": "Connectomic sweet spot described in words"
+   "type": "Stimulation site (converted)",
+   "description": "Mean stimulation site, converted from AC-PC"
   },
   "study": {
-   "type": "Normative connectome analysis",
-   "n": 36,
-   "population": "Essential tremor, thalamic DBS"
+   "type": "Surgical series, converted by a later study",
+   "n": 21,
+   "population": "Essential tremor, posterior subthalamic area DBS"
   },
-  "reference": "alfatly2019",
-  "original": null,
+  "reference": "chua2025",
+  "original": "blomstedt2010",
   "anatomy": "White matter behind and medial to the STN and below Vim. The dentato-rubro-thalamic tract crosses it.",
-  "rationale": "The multimodal sweet spot lay in the posterior subthalamic area, reaching the lower borders of Vim and sensory thalamus.",
-  "notes": "Coordinate unavailable. The numbers used by other atlases could not be confirmed in the text of the article, so no point is plotted."
+  "rationale": "Studied for tremor because stimulation there acts on the cerebellar fibres before they enter the thalamus.",
+  "notes": "The original paper gives AC-PC values (11.6 mm lateral, 6.3 mm behind the midcommissural point, 3.0 mm below the plane). Chua et al. converted them to MNI and published the result. This atlas did not convert anything."
  },
  {
   "id": "dbs-vo",
@@ -381,7 +405,7 @@
   "original": null,
   "anatomy": "Pallidal-receiving motor thalamus immediately in front of Vim. Voa is anterior and Vop is posterior.",
   "rationale": "Studied as an alternative or added thalamic target where tremor and dystonia overlap.",
-  "notes": "Coordinate unavailable. No MNI value for these nuclei was verified in the literature search for this version."
+  "notes": "Coordinate unavailable. No MNI value for DBS in these nuclei was verified in the literature search for this version. The variability map shows one published radiofrequency thalamotomy point."
  },
  {
   "id": "dbs-gpe",

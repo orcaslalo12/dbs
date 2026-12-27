@@ -188,6 +188,474 @@
    "journal": "Cureus",
    "doi": "10.7759/cureus.110159",
    "pmid": "42403724"
+  },
+  {
+   "id": "navratil2025",
+   "authors": "Navratil P, Abbas G, Elmas A, et al.",
+   "year": 2025,
+   "title": "Probabilistic mapping of the antiparkinsonian effects of pallidal deep brain stimulation",
+   "journal": "Brain Commun",
+   "doi": "10.1093/braincomms/fcaf374",
+   "pmid": "41089379"
+  },
+  {
+   "id": "perez2025",
+   "authors": "Perez Rodriguez Garcia G, Middlebrooks E, Mei S, et al.",
+   "year": 2025,
+   "title": "Functional and Structural Connectivity Correlates of Axial Symptom Outcomes After Pallidal Deep Brain Stimulation in Parkinson's Disease",
+   "journal": "Brain Sci",
+   "doi": "10.3390/brainsci15111245",
+   "pmid": "41300251"
+  },
+  {
+   "id": "nonaka2026",
+   "authors": "Nonaka T, Horisawa S, Kim K, et al.",
+   "year": 2026,
+   "title": "Optimal Stimulation Sites and Long-Term Efficacy of Pallidal Deep-Brain Stimulation for Patients With Tardive Dystonia",
+   "journal": "J Mov Disord",
+   "doi": "10.14802/jmd.25164",
+   "pmid": "41151777"
+  },
+  {
+   "id": "horn2022",
+   "authors": "Horn A, Reich MM, Ewert S, et al.",
+   "year": 2022,
+   "title": "Optimal deep brain stimulation sites and networks for cervical vs. generalized dystonia",
+   "journal": "Proc Natl Acad Sci U S A",
+   "doi": "10.1073/pnas.2114985119",
+   "pmid": "35357970"
+  },
+  {
+   "id": "martinez2026",
+   "authors": "Martinez-Nunez AE, Chandra V, Fleeting CR, et al.",
+   "year": 2026,
+   "title": "Functional Connectivity to the Cerebellum and Resting-State Networks Predict Earlier Improvement of Dystonia Following Globus Pallidus Internus-Deep Brain Stimulation (GPi-DBS)",
+   "journal": "Mov Disord",
+   "doi": "10.1002/mds.70152",
+   "pmid": "41467597"
+  },
+  {
+   "id": "blomstedt2010",
+   "authors": "Blomstedt P, Sandvik U, Tisch S",
+   "year": 2010,
+   "title": "Deep brain stimulation in the posterior subthalamic area in the treatment of essential tremor",
+   "journal": "Mov Disord",
+   "doi": "10.1002/mds.22758",
+   "pmid": "20544817"
+  },
+  {
+   "id": "chua2025",
+   "authors": "Chua MMJ, Pinzon AM, Neudorfer C, et al.",
+   "year": 2025,
+   "title": "Optimal focused ultrasound lesion location in essential tremor",
+   "journal": "Sci Adv",
+   "doi": "10.1126/sciadv.adp0532",
+   "pmid": "40367166"
+  },
+  {
+   "id": "middlebrooks2021",
+   "authors": "Middlebrooks EH, Okromelidze L, Wong JK, et al.",
+   "year": 2021,
+   "title": "Connectivity correlates to predict essential tremor deep brain stimulation outcome: Evidence for a common treatment pathway",
+   "journal": "Neuroimage Clin",
+   "doi": "10.1016/j.nicl.2021.102846",
+   "pmid": "34624639"
+  },
+  {
+   "id": "elias2021",
+   "authors": "Elias GJB, Boutet A, Joel SE, et al.",
+   "year": 2021,
+   "title": "Probabilistic Mapping of Deep Brain Stimulation: Insights from 15 Years of Therapy",
+   "journal": "Ann Neurol",
+   "doi": "10.1002/ana.25975",
+   "pmid": "33252146"
+  },
+  {
+   "id": "sarica2025",
+   "authors": "Sarica C, Yamamoto K, Iorio-Morin C, et al.",
+   "year": 2025,
+   "title": "Bilateral Focused Ultrasound Thalamotomy for Essential Tremor: Clinical Outcomes Compared to Bilateral Deep Brain Stimulation and Probabilistic Lesion Mapping",
+   "journal": "Mov Disord",
+   "doi": "10.1002/mds.30221",
+   "pmid": "40318052"
+  },
+  {
+   "id": "nishitani2026",
+   "authors": "Nishitani M, Horisawa S, Butenko K, et al.",
+   "year": 2026,
+   "title": "Probabilistic Lesion Mapping to Optimize Thalamotomy Targets for Focal Hand Dystonia",
+   "journal": "Ann Neurol",
+   "doi": "10.1002/ana.78152",
+   "pmid": "41524211"
+  },
+  {
+   "id": "nguyen2019",
+   "authors": "Nguyen TAK, Djilas M, Nowacki A, et al.",
+   "year": 2019,
+   "title": "Analysis of patient-specific stimulation with segmented leads in the subthalamic nucleus",
+   "journal": "PLoS One",
+   "doi": "10.1371/journal.pone.0217985",
+   "pmid": "31216311"
+  },
+  {
+   "id": "shah2023",
+   "authors": "Shah A, Nguyen TK, Peterman K, et al.",
+   "year": 2023,
+   "title": "Combining Multimodal Biomarkers to Guide Deep Brain Stimulation Programming in Parkinson Disease",
+   "journal": "Neuromodulation",
+   "doi": "10.1016/j.neurom.2022.01.017",
+   "pmid": "35219571"
+  },
+  {
+   "id": "kubler2021",
+   "authors": "Kübler D, Kroneberg D, Al-Fatly B, et al.",
+   "year": 2021,
+   "title": "Determining an efficient deep brain stimulation target in essential tremor - Cohort study and review of the literature",
+   "journal": "Parkinsonism Relat Disord",
+   "doi": "10.1016/j.parkreldis.2021.06.019",
+   "pmid": "34225135"
+  },
+  {
+   "id": "philipson2021",
+   "authors": "Philipson J, Blomstedt P, Hariz M, et al.",
+   "year": 2021,
+   "title": "Deep brain stimulation in the caudal zona incerta in patients with essential tremor: effects on cognition 1 year after surgery",
+   "journal": "J Neurosurg",
+   "doi": "10.3171/2019.9.JNS191646",
+   "pmid": "31860827"
+  },
+  {
+   "id": "sandvik2012",
+   "authors": "Sandvik U, Koskinen LO, Lundquist A, et al.",
+   "year": 2012,
+   "title": "Thalamic and subthalamic deep brain stimulation for essential tremor: where is the optimal target?",
+   "journal": "Neurosurgery",
+   "doi": "10.1227/neu.0b013e318236a809",
+   "pmid": "22426044"
+  },
+  {
+   "id": "tsuboi2021",
+   "authors": "Tsuboi T, Wong JK, Eisinger RS, et al.",
+   "year": 2021,
+   "title": "Comparative connectivity correlates of dystonic and essential tremor deep brain stimulation",
+   "journal": "Brain",
+   "doi": "10.1093/brain/awab074",
+   "pmid": "33889943"
+  },
+  {
+   "id": "federau2018",
+   "authors": "Federau C, Goubran M, Rosenberg J, et al.",
+   "year": 2018,
+   "title": "Transcranial MRI-guided high-intensity focused ultrasound for treatment of essential tremor: A pilot study on the correlation between lesion size, lesion location, thermal dose, and clinical outcome",
+   "journal": "J Magn Reson Imaging",
+   "doi": "10.1002/jmri.25878",
+   "pmid": "29076274"
+  },
+  {
+   "id": "papavassiliou2004",
+   "authors": "Papavassiliou E, Rau G, Heath S, et al.",
+   "year": 2004,
+   "title": "Thalamic deep brain stimulation for essential tremor: relation of lead location to outcome",
+   "journal": "Neurosurgery",
+   "doi": "10.1227/01.neu.0000119329.66931.9e",
+   "pmid": "15113466"
+  },
+  {
+   "id": "peschke2026",
+   "authors": "Peschke S, Dong J, Kirschner A, et al.",
+   "year": 2026,
+   "title": "Patient-Reported Feedback Suggests an Alternative Sweet Spot for Deep Brain Stimulation Programming in Essential Tremor",
+   "journal": "Mov Disord",
+   "doi": "10.1002/mds.70228",
+   "pmid": "41789681"
+  },
+  {
+   "id": "elias2016",
+   "authors": "Elias WJ, Lipsman N, Ondo WG, et al.",
+   "year": 2016,
+   "title": "A Randomized Trial of Focused Ultrasound Thalamotomy for Essential Tremor",
+   "journal": "N Engl J Med",
+   "doi": "10.1056/NEJMoa1600159",
+   "pmid": "27557301"
+  },
+  {
+   "id": "cosgrove2023",
+   "authors": "Cosgrove GR, Lipsman N, Lozano AM, et al.",
+   "year": 2023,
+   "title": "Magnetic resonance imaging-guided focused ultrasound thalamotomy for essential tremor: 5-year follow-up results",
+   "journal": "J Neurosurg",
+   "doi": "10.3171/2022.6.JNS212483",
+   "pmid": "35932269"
+  },
+  {
+   "id": "kaplitt2024",
+   "authors": "Kaplitt MG, Krishna V, Eisenberg HM, et al.",
+   "year": 2024,
+   "title": "Safety and Efficacy of Staged, Bilateral Focused Ultrasound Thalamotomy in Essential Tremor: An Open-Label Clinical Trial",
+   "journal": "JAMA Neurol",
+   "doi": "10.1001/jamaneurol.2024.2295",
+   "pmid": "39073822"
+  },
+  {
+   "id": "schuurman2000",
+   "authors": "Schuurman PR, Bosch DA, Bossuyt PM, et al.",
+   "year": 2000,
+   "title": "A comparison of continuous thalamic stimulation and thalamotomy for suppression of severe tremor",
+   "journal": "N Engl J Med",
+   "doi": "10.1056/NEJM200002173420703",
+   "pmid": "10675426"
+  },
+  {
+   "id": "wharen2017",
+   "authors": "Wharen RE, Okun MS, Guthrie BL, et al.",
+   "year": 2017,
+   "title": "Thalamic DBS with a constant-current device in essential tremor: A controlled clinical trial",
+   "journal": "Parkinsonism Relat Disord",
+   "doi": "10.1016/j.parkreldis.2017.03.017",
+   "pmid": "28400200"
+  },
+  {
+   "id": "krishna2023gpi",
+   "authors": "Krishna V, Fishman PS, Eisenberg HM, et al.",
+   "year": 2023,
+   "title": "Trial of Globus Pallidus Focused Ultrasound Ablation in Parkinson's Disease",
+   "journal": "N Engl J Med",
+   "doi": "10.1056/NEJMoa2202721",
+   "pmid": "36812432"
+  },
+  {
+   "id": "martinezf2020",
+   "authors": "Martínez-Fernández R, Máñez-Miró JU, Rodríguez-Rojas R, et al.",
+   "year": 2020,
+   "title": "Randomized Trial of Focused Ultrasound Subthalamotomy for Parkinson's Disease",
+   "journal": "N Engl J Med",
+   "doi": "10.1056/NEJMoa2016311",
+   "pmid": "33369354"
+  },
+  {
+   "id": "bond2017",
+   "authors": "Bond AE, Shah BB, Huss DS, et al.",
+   "year": 2017,
+   "title": "Safety and Efficacy of Focused Ultrasound Thalamotomy for Patients With Medication-Refractory, Tremor-Dominant Parkinson Disease: A Randomized Clinical Trial",
+   "journal": "JAMA Neurol",
+   "doi": "10.1001/jamaneurol.2017.3098",
+   "pmid": "29084313"
+  },
+  {
+   "id": "ikezawa2025",
+   "authors": "Ikezawa J, Yokochi F, Yamaguchi T, et al.",
+   "year": 2025,
+   "title": "Bilateral Effects of Unilateral Pallidothalamic Tractotomy Using Focused Ultrasound in Parkinson's Disease",
+   "journal": "Mov Disord",
+   "doi": "10.1002/mds.30281",
+   "pmid": "40879529"
+  },
+  {
+   "id": "follett2010",
+   "authors": "Follett KA, Weaver FM, Stern M, et al.",
+   "year": 2010,
+   "title": "Pallidal versus subthalamic deep-brain stimulation for Parkinson's disease",
+   "journal": "N Engl J Med",
+   "doi": "10.1056/NEJMoa0907083",
+   "pmid": "20519680"
+  },
+  {
+   "id": "schuepbach2013",
+   "authors": "Schuepbach WM, Rau J, Knudsen K, et al.",
+   "year": 2013,
+   "title": "Neurostimulation for Parkinson's disease with early motor complications",
+   "journal": "N Engl J Med",
+   "doi": "10.1056/NEJMoa1205158",
+   "pmid": "23406026"
+  },
+  {
+   "id": "volkmann2014",
+   "authors": "Volkmann J, Mueller J, Deuschl G, et al.",
+   "year": 2014,
+   "title": "Pallidal neurostimulation in patients with medication-refractory cervical dystonia: a randomised, sham-controlled trial",
+   "journal": "Lancet Neurol",
+   "doi": "10.1016/S1474-4422(14)70143-7",
+   "pmid": "25127231"
+  },
+  {
+   "id": "horisawa2025",
+   "authors": "Horisawa S, Saito R, Qian B, et al.",
+   "year": 2025,
+   "title": "Focused Ultrasound Pallidothalamic Tractotomy in Cervical Dystonia: A Pilot Study",
+   "journal": "Mov Disord",
+   "doi": "10.1002/mds.30030",
+   "pmid": "39487633"
+  },
+  {
+   "id": "peters2024",
+   "authors": "Peters J, Maamary J, Kyle K, et al.",
+   "year": 2024,
+   "title": "Outcomes of Focused Ultrasound Thalamotomy in Tremor Syndromes",
+   "journal": "Mov Disord",
+   "doi": "10.1002/mds.29658",
+   "pmid": "37964429"
+  },
+  {
+   "id": "fisher2010",
+   "authors": "Fisher R, Salanova V, Witt T, et al.",
+   "year": 2010,
+   "title": "Electrical stimulation of the anterior nucleus of thalamus for treatment of refractory epilepsy",
+   "journal": "Epilepsia",
+   "doi": "10.1111/j.1528-1167.2010.02536.x",
+   "pmid": "20331461"
+  },
+  {
+   "id": "krishna2023ant",
+   "authors": "Krishna V, Mindel J, Sammartino F, et al.",
+   "year": 2023,
+   "title": "A phase 1 open-label trial evaluating focused ultrasound unilateral anterior thalamotomy for focal onset epilepsy",
+   "journal": "Epilepsia",
+   "doi": "10.1111/epi.17535",
+   "pmid": "36745000"
+  },
+  {
+   "id": "su2026",
+   "authors": "Su YH, Chen YH, Shih YC, et al.",
+   "year": 2026,
+   "title": "MRgFUS for drug-resistant epilepsy: Preliminary report for prospective clinical trial",
+   "journal": "Epilepsy Res",
+   "doi": "10.1016/j.eplepsyres.2026.107949",
+   "pmid": "42993999"
+  },
+  {
+   "id": "mosley2021",
+   "authors": "Mosley PE, Windels F, Morris J, et al.",
+   "year": 2021,
+   "title": "A randomised, double-blind, sham-controlled trial of deep brain stimulation of the bed nucleus of the stria terminalis for treatment-resistant obsessive-compulsive disorder",
+   "journal": "Transl Psychiatry",
+   "doi": "10.1038/s41398-021-01307-9",
+   "pmid": "33782383"
+  },
+  {
+   "id": "luyten2016",
+   "authors": "Luyten L, Hendrickx S, Raymaekers S, et al.",
+   "year": 2016,
+   "title": "Electrical stimulation in the bed nucleus of the stria terminalis alleviates severe obsessive-compulsive disorder",
+   "journal": "Mol Psychiatry",
+   "doi": "10.1038/mp.2015.124",
+   "pmid": "26303665"
+  },
+  {
+   "id": "davidson2020",
+   "authors": "Davidson B, Hamani C, Rabin JS, et al.",
+   "year": 2020,
+   "title": "Magnetic resonance-guided focused ultrasound capsulotomy for refractory obsessive compulsive disorder and major depressive disorder: clinical and imaging results from two phase I trials",
+   "journal": "Mol Psychiatry",
+   "doi": "10.1038/s41380-020-0737-1",
+   "pmid": "32404942"
+  },
+  {
+   "id": "dsouza2020",
+   "authors": "D'Souza M, Chen KS, Rosenberg J, et al.",
+   "year": 2020,
+   "title": "Impact of skull density ratio on efficacy and safety of magnetic resonance-guided focused ultrasound treatment of essential tremor",
+   "journal": "J Neurosurg",
+   "doi": "10.3171/2019.2.JNS183517",
+   "pmid": "31026836"
+  },
+  {
+   "id": "monteiro2026",
+   "authors": "Monteiro JDS, de Oliveira RR, Gonçalves OR, et al.",
+   "year": 2026,
+   "title": "Magnetic resonance-guided focused ultrasound for essential tremor patients with low skull density ratio: A systematic review and meta-analysis",
+   "journal": "Parkinsonism Relat Disord",
+   "doi": "10.1016/j.parkreldis.2025.107936",
+   "pmid": "40617709"
+  },
+  {
+   "id": "nishida2024",
+   "authors": "Nishida N, Sugita Y, Sawada M, et al.",
+   "year": 2024,
+   "title": "Minimum and early high-energy sonication protocol of MR-guided focused ultrasound thalamotomy for low-skull density ratio patients with essential tremor and Parkinson's disease",
+   "journal": "Neurosurg Focus",
+   "doi": "10.3171/2024.6.FOCUS24330",
+   "pmid": "39217631"
+  },
+  {
+   "id": "hamel2007",
+   "authors": "Hamel W, Herzog J, Kopper F, et al.",
+   "year": 2007,
+   "title": "Deep brain stimulation in the subthalamic area is more effective than nucleus ventralis intermedius stimulation for bilateral intention tremor",
+   "journal": "Acta Neurochir (Wien)",
+   "doi": "10.1007/s00701-007-1230-1",
+   "pmid": "17660940"
+  },
+  {
+   "id": "herzog2007",
+   "authors": "Herzog J, Hamel W, Wenzelburger R, et al.",
+   "year": 2007,
+   "title": "Kinematic analysis of thalamic versus subthalamic neurostimulation in postural and intention tremor",
+   "journal": "Brain",
+   "doi": "10.1093/brain/awm077",
+   "pmid": "17439979"
+  },
+  {
+   "id": "barbe2011",
+   "authors": "Barbe MT, Liebhart L, Runge M, et al.",
+   "year": 2011,
+   "title": "Deep brain stimulation of the ventral intermediate nucleus in patients with essential tremor: stimulation below intercommissural line is more efficient but equally effective as stimulation above",
+   "journal": "Exp Neurol",
+   "doi": "10.1016/j.expneurol.2011.04.005",
+   "pmid": "21515262"
+  },
+  {
+   "id": "cury2017",
+   "authors": "Cury RG, Fraix V, Castrioto A, et al.",
+   "year": 2017,
+   "title": "Thalamic deep brain stimulation for tremor in Parkinson disease, essential tremor, and dystonia",
+   "journal": "Neurology",
+   "doi": "10.1212/WNL.0000000000004295",
+   "pmid": "28768840"
+  },
+  {
+   "id": "fiechter2017",
+   "authors": "Fiechter M, Nowacki A, Oertel MF, et al.",
+   "year": 2017,
+   "title": "Deep Brain Stimulation for Tremor: Is There a Common Structure?",
+   "journal": "Stereotact Funct Neurosurg",
+   "doi": "10.1159/000478270",
+   "pmid": "28772275"
+  },
+  {
+   "id": "nowacki2019psa",
+   "authors": "Nowacki A, Debove I, Rossi F, et al.",
+   "year": 2019,
+   "title": "Targeting the posterior subthalamic area for essential tremor: proposal for MRI-based anatomical landmarks",
+   "journal": "J Neurosurg",
+   "doi": "10.3171/2018.4.JNS18373",
+   "pmid": "30497206"
+  },
+  {
+   "id": "nowacki2019vim",
+   "authors": "Nowacki A, Bogdanovic M, Sarangmat N, et al.",
+   "year": 2019,
+   "title": "Revisiting the rules for anatomical targeting of ventralis intermediate nucleus",
+   "journal": "J Clin Neurosci",
+   "doi": "10.1016/j.jocn.2019.07.027",
+   "pmid": "31327590"
+  },
+  {
+   "id": "fytagoridis2016",
+   "authors": "Fytagoridis A, Åström M, Samuelsson J, et al.",
+   "year": 2016,
+   "title": "Deep Brain Stimulation of the Caudal Zona Incerta: Tremor Control in Relation to the Location of Stimulation Fields",
+   "journal": "Stereotact Funct Neurosurg",
+   "doi": "10.1159/000448926",
+   "pmid": "27784023"
+  },
+  {
+   "id": "barbe2018",
+   "authors": "Barbe MT, Reker P, Hamacher S, et al.",
+   "year": 2018,
+   "title": "DBS of the PSA and the VIM in essential tremor: A randomized, double-blind, crossover trial",
+   "journal": "Neurology",
+   "doi": "10.1212/WNL.0000000000005956",
+   "pmid": "29970404"
   }
  ],
  "regulatory": [
@@ -205,6 +673,11 @@
    "id": "fda-ptt",
    "title": "FDA PMA P150038/S037, decision 3 July 2025",
    "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMA/pma.cfm?id=P150038S037"
+  },
+  {
+   "id": "fda-guide",
+   "title": "FDA P150038/S037 patient guide for focused ultrasound treatment",
+   "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf15/P150038S037C.pdf"
   }
  ]
 }

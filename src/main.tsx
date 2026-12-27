@@ -1,8 +1,8 @@
 import { StrictMode, Component, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@fontsource/ibm-plex-sans/latin-400.css';
-import '@fontsource/ibm-plex-sans/latin-600.css';
-import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/schibsted-grotesk/latin-400.css';
+import '@fontsource/schibsted-grotesk/latin-500.css';
+import '@fontsource/schibsted-grotesk/latin-600.css';
 import './index.css';
 import App from './App';
 import { useAtlas } from './store/atlas';
@@ -12,7 +12,7 @@ class Boundary extends Component<{ children: ReactNode }, { error: Error | null 
   static getDerivedStateFromError(error: Error) { return { error }; }
   render() {
     return this.state.error
-      ? <div className="notice" role="alert"><p>The atlas stopped because of an unexpected error: {this.state.error.message}</p><button className="btn" onClick={() => location.reload()}>Reload</button></div>
+      ? <div className="notice" role="alert"><p>Algo falló y el atlas se detuvo. / The atlas stopped because of an error: {this.state.error.message}</p><button className="btn" onClick={() => location.reload()}>Recargar / Reload</button></div>
       : this.props.children;
   }
 }

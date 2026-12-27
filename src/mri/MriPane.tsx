@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { pointFor, byId } from '../lib/database';
+import { useScene } from '../lib/scene';
 import { DIMS, MAX, MIN, ORIGIN, edgeLetters, horizontalSign, mm, type Plane } from '../lib/space';
 import { STRUCTURES } from '../lib/structures';
-import type { Side, Vec3 } from '../lib/types';
-import { useAtlas, visibleTargets } from '../store/atlas';
+import type { Vec3 } from '../lib/types';
+import { useLang } from '../lib/useLang';
+import { useAtlas } from '../store/atlas';
 import { useImaging } from '../store/imaging';
-import { COLORS } from '../components/theme';
+import { BAY, CURSOR, TECH_COLOR } from '../components/theme';
 
 const STRIDE = [1, DIMS[0], DIMS[0] * DIMS[1]];
 const PALETTE = new Map(STRUCTURES.flatMap((s) => s.labels.map((l) => [l, [1, 3, 5].map((i) => parseInt(s.color.slice(i, i + 2), 16))] as const)));
@@ -28,6 +29,8 @@ function paint(buffer: HTMLCanvasElement, plane: Plane, slice: number, t1: Uint8
   ctx.putImageData(img, 0, 0);
 }
 
+/** Points fade over this many millimetres from the slice, so near ones stay visible while scrolling. */
+const FADE = 4;
 interface Frame { cx: number; cy: number; s: number; h: number }
 
 export function MriPane({ plane, expanded, onExpand }: { plane: Plane; expanded: boolean; onExpand: () => void }) {
@@ -36,6 +39,8 @@ export function MriPane({ plane, expanded, onExpand }: { plane: Plane; expanded:
   const frame = useRef<Frame | null>(null);
   const [size, setSize] = useState({ w: 0, h: 0 });
   const s = useAtlas();
+  const scene = useScene();
+  const { t } = useLang();
   const { t1, labels } = useImaging();
   const slice = Math.round(s.slices[plane.n]);
 
@@ -84,7 +89,7 @@ export function MriPane({ plane, expanded, onExpand }: { plane: Plane; expanded:
     ctx.restore();
 
     if (s.grid) {
-      ctx.strokeStyle = 'rgba(150,175,205,.22)'; ctx.fillStyle = '#8fa3ba'; ctx.lineWidth = 1; ctx.font = '10px "IBM Plex Mono", monospace';
+      ctx.strokeStyle = 'rgba(160,170,220,.22)'; ctx.fillStyle = '#98a0c4'; ctx.lineWidth = 1; ctx.font = '10px "Schibsted Grotesk", sans-serif';
       ctx.beginPath();
       const at = (a: number, b: number) => { const p: Vec3 = [0, 0, 0]; p[u] = a; p[v] = b; return p; };
       for (let g = -120; g <= 100; g += 20) {
@@ -94,48 +99,63 @@ export function MriPane({ plane, expanded, onExpand }: { plane: Plane; expanded:
       ctx.stroke();
     }
 
+    // Cursor: marks on the frame of the pane and an open cross at the point.
     const cur = s.cursor, x = X(cur), y = Y(cur);
-    ctx.strokeStyle = COLORS.teal; ctx.globalAlpha = Math.round(cur[n]) === slice ? 0.75 : 0.3; ctx.lineWidth = 1;
+    ctx.strokeStyle = ctx.fillStyle = CURSOR; ctx.globalAlpha = Math.round(cur[n]) === slice ? 0.8 : 0.3; ctx.lineWidth = 1;
     ctx.beginPath();
-    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { ctx.moveTo(x + dx * 11, y + dy * 11); ctx.lineTo(x + dx * 3000, y + dy * 3000); }
-    ctx.stroke(); ctx.globalAlpha = 1;
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { ctx.moveTo(x + dx * 12, y + dy * 12); ctx.lineTo(x + dx * 24, y + dy * 24); }
+    ctx.stroke();
+    for (const [px, py, dx, dy] of [[x, 0, 5, 7], [x, h, 5, -7], [0, y, 7, 5], [w, y, -7, 5]]) {
+      ctx.beginPath(); ctx.moveTo(px, py);
+      if (py === 0 || py === h) { ctx.moveTo(px - dx, py); ctx.lineTo(px + dx, py); ctx.lineTo(px, py + dy); } else { ctx.moveTo(px, py - dy); ctx.lineTo(px, py + dy); ctx.lineTo(px + dx, py); }
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
 
-    const ring = (p: Vec3, color: string, r: number, label?: string) => {
-      if (Math.round(p[n]) !== slice) return;
-      const px = X(p), py = Y(p);
-      ctx.beginPath(); ctx.arc(px, py, r, 0, 7); ctx.lineWidth = 4; ctx.strokeStyle = '#070b12'; ctx.stroke();
-      ctx.lineWidth = 2; ctx.strokeStyle = color; ctx.stroke();
-      if (label) {
-        ctx.font = '600 12px "IBM Plex Sans", sans-serif'; ctx.lineWidth = 3; ctx.strokeStyle = '#070b12';
-        ctx.strokeText(label, px + r + 4, py - r); ctx.fillStyle = color; ctx.fillText(label, px + r + 4, py - r);
-      }
+    for (const q of scene.spreads) {
+      const k = (slice - q.mean[n]) / Math.max(q.sd[n], 0.3);
+      if (Math.abs(k) >= 1) continue;
+      const f = Math.sqrt(1 - k * k);
+      ctx.beginPath(); ctx.ellipse(X(q.mean), Y(q.mean), q.sd[u] * f * scale, q.sd[v] * f * scale, 0, 0, 7);
+      ctx.fillStyle = ctx.strokeStyle = TECH_COLOR[q.tech]; ctx.globalAlpha = 0.2; ctx.fill(); ctx.globalAlpha = 0.8; ctx.lineWidth = 1; ctx.stroke(); ctx.globalAlpha = 1;
+    }
+    for (const r of scene.ranges) {
+      if (slice < r.lo[n] - 0.5 || slice > r.hi[n] + 0.5) continue;
+      ctx.strokeStyle = TECH_COLOR[r.tech]; ctx.lineWidth = 1.5; ctx.setLineDash([4, 3]);
+      ctx.strokeRect(Math.min(X(r.lo), X(r.hi)), Y(r.hi), Math.abs(X(r.lo) - X(r.hi)), Y(r.lo) - Y(r.hi)); ctx.setLineDash([]);
+    }
+    const shape = (px: number, py: number, r: number, tech: string) => {
+      ctx.beginPath();
+      if (tech === 'DBS') ctx.arc(px, py, r, 0, 7);
+      else if (tech === 'FUS') { const d = r * 1.3; ctx.moveTo(px, py - d); ctx.lineTo(px + d, py); ctx.lineTo(px, py + d); ctx.lineTo(px - d, py); ctx.closePath(); } else ctx.rect(px - r, py - r, 2 * r, 2 * r);
     };
-    const sides: Side[] = s.bothSides ? ['L', 'R'] : [s.side];
-    const drawTarget = (id: string, selected: boolean) => {
-      const t = byId.get(id)!;
-      for (const side of sides) {
-        const p = pointFor(t, side)?.point;
-        if (!p) continue;
-        const color = selected ? COLORS.amber : COLORS[t.modality];
-        const range = t.coordinates!.range;
-        if (selected && range) {
-          const lim = [side === 'L' ? [-range.x[1], -range.x[0]] : range.x, range.y, range.z];
-          if (slice >= lim[n][0] - 0.5 && slice <= lim[n][1] + 0.5) {
-            const a: Vec3 = [lim[0][0], lim[1][0], lim[2][0]], b: Vec3 = [lim[0][1], lim[1][1], lim[2][1]];
-            ctx.strokeStyle = color; ctx.lineWidth = 1.5; ctx.setLineDash([4, 3]);
-            ctx.strokeRect(Math.min(X(a), X(b)), Y(b), Math.abs(X(a) - X(b)), Y(a) - Y(b)); ctx.setLineDash([]);
-          }
-        }
-        ring(p, color, selected ? 8 : 5, selected || s.labels ? t.abbr : undefined);
+    for (const q of [...scene.points].sort((a, b) => Number(!!a.selected) - Number(!!b.selected))) {
+      const off = Math.abs(Math.round(q.point[n]) - slice);
+      if (off > FADE) continue;
+      const px = X(q.point), py = Y(q.point), color = TECH_COLOR[q.tech], here = off === 0;
+      const r = (q.selected ? 5 : q.small ? 3.2 : 4.2) * (1 - off * 0.09);
+      ctx.globalAlpha = (1 - off / (FADE + 1)) * (q.faint ? 0.6 : 1);
+      shape(px, py, r, q.tech); ctx.lineWidth = 3.5; ctx.strokeStyle = BAY; ctx.stroke();
+      // Filled on its own slice, outlined on the neighbours.
+      ctx.lineWidth = 1.6; ctx.strokeStyle = color; ctx.stroke(); if (here) { ctx.fillStyle = color; ctx.fill(); }
+      if (q.selected) for (const [dx, c] of [[-3.5, color], [3.5, CURSOR]] as const) { ctx.beginPath(); ctx.arc(px + dx, py, 11, 0, 7); ctx.lineWidth = 1.6; ctx.strokeStyle = c; ctx.stroke(); }
+      if (q.selected || (s.labels && here)) {
+        ctx.font = '600 12px "Schibsted Grotesk", sans-serif'; ctx.lineWidth = 3; ctx.strokeStyle = BAY; const lx = px + (q.selected ? 18 : 8), ly = py - (q.selected ? 10 : 5);
+        ctx.strokeText(q.label, lx, ly); ctx.fillStyle = q.selected ? CURSOR : color; ctx.fillText(q.label, lx, ly);
       }
-    };
-    if (s.allMarkers) for (const t of visibleTargets(s)) if (t.id !== s.selectedId) drawTarget(t.id, false);
-    drawTarget(s.selectedId, true);
+      ctx.globalAlpha = 1;
+    }
+    if (scene.guess) {
+      const gx = X(scene.guess), gy = Y(scene.guess);
+      ctx.strokeStyle = CURSOR; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(gx - 6, gy - 6); ctx.lineTo(gx + 6, gy + 6); ctx.moveTo(gx + 6, gy - 6); ctx.lineTo(gx - 6, gy + 6); ctx.stroke();
+      const a = scene.points[0];
+      if (a) { ctx.setLineDash([3, 3]); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(X(a.point), Y(a.point)); ctx.stroke(); ctx.setLineDash([]); }
+    }
 
     const e = edgeLetters(plane, s.radiological);
-    ctx.font = '600 13px "IBM Plex Sans", sans-serif'; ctx.fillStyle = '#c6d3e2'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(e.left, 9, h / 2); ctx.fillText(e.right, w - 9, h / 2); ctx.fillText(e.top, w / 2, 9); ctx.fillText(e.bottom, w / 2, h - 8);
-  }, [size, t1, labels, plane, slice, s]);
+    ctx.font = '600 13px "Schibsted Grotesk", sans-serif'; ctx.fillStyle = '#c9cee6'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(e.left, 14, h / 2); ctx.fillText(e.right, w - 14, h / 2); ctx.fillText(e.top, w / 2, 14); ctx.fillText(e.bottom, w / 2, h - 13);
+  }, [size, t1, labels, plane, slice, s, scene]);
 
   const pick = (e: React.PointerEvent) => {
     const f = frame.current;
@@ -159,20 +179,21 @@ export function MriPane({ plane, expanded, onExpand }: { plane: Plane; expanded:
     s.goTo(p);
   };
 
+  const name = t(plane.label), axis = 'XYZ'[plane.n];
   return (
-    <section className={`pane ${expanded ? 'pane-expanded' : ''}`} aria-label={`${plane.label} MRI`}>
-      <header className="flex items-center justify-between px-2 h-8 shrink-0">
-        <h3 className="font-semibold text-[13px]">{plane.label}</h3>
-        <output className="num text-teal text-[13px]" data-testid={`slice-${plane.id}`}>{'XYZ'[plane.n]} {mm(slice)} mm</output>
-        <button className="icon-btn" onClick={onExpand} aria-label={expanded ? `Close large ${plane.label} view` : `Enlarge ${plane.label} view`}>{expanded ? '✕' : '⤢'}</button>
-      </header>
+    <section className={`pane ${expanded ? 'pane-expanded' : ''}`} aria-label={`${name} MRI`}>
       <canvas ref={canvas} tabIndex={0} role="img" data-testid={`mri-${plane.id}`} className="flex-1 min-h-0 w-full cursor-crosshair touch-none"
-        aria-label={`${plane.label} slice at ${'XYZ'[plane.n]} ${slice} millimetres. Arrow keys move the cursor, Page Up and Page Down change slice.`}
+        aria-label={t(`Corte ${name.toLowerCase()} en ${axis} ${slice} milímetros. Las flechas mueven el cursor; Re Pág y Av Pág cambian de corte.`, `${name} slice at ${axis} ${slice} millimetres. Arrow keys move the cursor, Page Up and Page Down change slice.`)}
         onKeyDown={key}
         onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); pick(e); }}
         onPointerMove={(e) => { if (e.buttons & 1) pick(e); }} />
-      <input type="range" className="mx-2 my-1 shrink-0" min={MIN[plane.n]} max={MAX[plane.n]} step={1} value={slice}
-        aria-label={`${plane.label} slice position`} onChange={(e) => s.setSlice(plane.n, +e.target.value)} />
+      <footer className="flex items-center gap-2 px-2.5 h-9 shrink-0">
+        <h3 className="font-semibold text-[13px]">{name}</h3>
+        <input type="range" className="flex-1" min={MIN[plane.n]} max={MAX[plane.n]} step={1} value={slice}
+          aria-label={t(`Posición del corte ${name.toLowerCase()}`, `${name} slice position`)} onChange={(e) => s.setSlice(plane.n, +e.target.value)} />
+        <output className="num text-[13px] w-[58px] text-right" data-testid={`slice-${plane.id}`}>{axis} {mm(slice)}</output>
+        <button className="bay-btn" onClick={onExpand} aria-label={expanded ? t(`Cerrar vista grande ${name.toLowerCase()}`, `Close large ${name} view`) : t(`Ampliar ${name.toLowerCase()}`, `Enlarge ${name} view`)}>{expanded ? '✕' : '⤢'}</button>
+      </footer>
     </section>
   );
 }

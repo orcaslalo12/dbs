@@ -1,145 +1,138 @@
 import { useMemo, useState } from 'react';
-import { byId, modalityText, originText, pointFor, publications, regulatory, statusText, targets } from '../lib/database';
-import { toCsv, toJson, toRis } from '../lib/exporters';
-import { distance, formatPoint } from '../lib/space';
+import { DISEASES } from '../data/evidence';
+import { FAMILIES } from '../data/observations';
+import { BRAND } from '../lib/brand';
+import { byId, publications, regulatory, targets, techText } from '../lib/database';
+import { observationsCsv, toCsv, toJson, toRis } from '../lib/exporters';
+import { useLang } from '../lib/useLang';
 import { useAtlas, visibleTargets, type DialogName } from '../store/atlas';
-import { Citation } from './InfoPanel';
-import { CopyButton, Modal } from './ui';
+import { Citation, CopyButton, Modal } from './ui';
+
+const Out = ({ href, children }: { href: string; children: React.ReactNode }) => <a href={href} target="_blank" rel="noopener">{children}</a>;
 
 function Sources() {
+  const { t } = useLang();
   return (
-    <div className="prose-sm">
-      <p className="rounded-md bg-raised p-3"><strong>For education and research only.</strong> This atlas is not a surgical navigation system, a patient-specific planning tool, clinical decision support or a validated way to place an electrode or a lesion. It does not replace professional neuroanatomical or neurosurgical judgement.</p>
-      <h3>What a point means</h3>
-      <p>The landmarks come from different kinds of measurement, and they are not interchangeable:</p>
+    <div className="prose">
+      <p className="rounded-xl bg-raised p-4"><strong>{t('Para educación e investigación.', 'For education and research.')}</strong> {t(`${BRAND.name} no es un sistema de navegación quirúrgica, ni planea casos individuales, ni apoya decisiones clínicas, ni es un método validado para colocar un electrodo o una lesión. No reemplaza el juicio neuroanatómico y neuroquirúrgico profesional.`, `${BRAND.name} is not a surgical navigation system, does not plan individual cases, is not clinical decision support and is not a validated way to place an electrode or a lesion. It does not replace professional neuroanatomical and neurosurgical judgement.`)}</p>
+      <h3>{t('Qué significa un punto', 'What a point means')}</h3>
+      <p>{t('Los puntos vienen de medidas distintas y no son intercambiables:', 'Points come from different kinds of measurement and are not interchangeable:')}</p>
       <ul>
-        <li><b>Electrode tip.</b> The end of the lead. Stimulation may have been delivered several millimetres above it.</li>
-        <li><b>Active contact.</b> The contact used for therapy, averaged across patients.</li>
-        <li><b>Outcome map.</b> The peak or centre of a statistical map relating stimulation to benefit.</li>
-        <li><b>Lesion outcome map.</b> The same idea for focused ultrasound, based on the thermal lesion.</li>
-        <li><b>Tractography estimate.</b> A position inferred from diffusion imaging.</li>
+        <li><b>{t('Punta del electrodo.', 'Electrode tip.')}</b> {t('El extremo del cable. La estimulación pudo aplicarse varios milímetros por encima.', 'The end of the lead. Stimulation may have been delivered several millimetres above it.')}</li>
+        <li><b>{t('Contacto activo.', 'Active contact.')}</b> {t('El contacto usado como terapia, promediado entre pacientes.', 'The contact used for therapy, averaged across patients.')}</li>
+        <li><b>{t('Mapa de resultados.', 'Outcome map.')}</b> {t('El pico o el centro de un mapa estadístico que relaciona estimulación y beneficio.', 'The peak or centre of a statistical map relating stimulation to benefit.')}</li>
+        <li><b>{t('Mapa de lesiones.', 'Lesion map.')}</b> {t('Lo mismo para ultrasonido, a partir de la lesión térmica.', 'The same for ultrasound, based on the thermal lesion.')}</li>
+        <li><b>{t('Tractografía.', 'Tractography.')}</b> {t('Una posición inferida de imágenes de difusión.', 'A position inferred from diffusion imaging.')}</li>
       </ul>
-      <p>None of them outlines a nucleus, a stimulation field or a lesion volume. The spheres and rings are enlarged so they can be seen.</p>
-      <h3>Uncertainty</h3>
-      <p>Studies used several MNI template versions (6th generation, 2009a, 2009b; symmetric and asymmetric). Published values are placed on the 2009a symmetric template without registration, which can shift a point by a few millimetres. The points have not been validated against anatomical borders on this MRI. When a source gives one side, the other is an x-mirror and is labelled as mirrored.</p>
-      <p>Status labels refer to United States labelling as read in December 2026. They cover the target and condition, not the exact point. Check the current label and local regulation.</p>
-      <h3>Imaging data</h3>
+      <p>{t('Ninguno delimita un núcleo, un campo de estimulación ni el volumen de una lesión. Los símbolos están agrandados para que se vean.', 'None of them outlines a nucleus, a stimulation field or a lesion volume. The symbols are enlarged so they can be seen.')}</p>
+      <h3>{t('Incertidumbre', 'Uncertainty')}</h3>
+      <p>{t('Los estudios usaron varias versiones de la plantilla MNI. Los valores se colocan sobre la 2009a simétrica sin registro, lo que puede mover un punto unos milímetros. Los puntos no se han validado contra los bordes anatómicos de esta resonancia. Cuando la fuente da un solo lado, el otro se refleja y se dice.', 'Studies used several MNI template versions. Values are placed on the 2009a symmetric template without registration, which can shift a point by a few millimetres. The points have not been validated against anatomical borders on this MRI. When the source gives one side, the other is mirrored and labelled as such.')}</p>
+      <p>{t('El estado de cada diana se refiere al etiquetado de Estados Unidos leído en diciembre de 2026, para la diana y la enfermedad, no para el punto exacto. Consulta el etiquetado vigente y la regulación local.', 'The status of each target refers to United States labelling as read in December 2026, for the target and disease, not the exact point. Check the current label and local regulation.')}</p>
+      <p>{t('La comparación entre técnicas reúne estudios seleccionados. No es una revisión sistemática y no establece que una técnica sea superior a la otra.', 'The comparison between techniques gathers selected studies. It is not a systematic review and does not establish that one technique is superior to the other.')}</p>
+      <h3>{t('Imágenes de terceros', 'Third-party imaging')}</h3>
       <ul>
-        <li><b>MRI.</b> <a href="https://www.mcgill.ca/bic/icbm152-152-nonlinear-atlases-version-2009" target="_blank" rel="noopener">ICBM 152 nonlinear symmetric 2009a</a>, T1-weighted, 1 mm, brain-masked. It is an average of many people, not an individual scan. Copyright (C) 1993–2004 Louis Collins, McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University. Converted copy distributed with Nilearn, used unchanged.</li>
-        <li><b>Brain surface.</b> Computed for this atlas from the grey and white matter maps of the same template, then smoothed and simplified. It is an illustration of the template surface, not a segmentation of a person.</li>
-        <li><b>Deep structures.</b> <a href="https://fsl.fmrib.ox.ac.uk/fsl/docs/license.html" target="_blank" rel="noopener">Harvard-Oxford subcortical atlas</a>, probability of at least 50%, CC BY-SA 4.0. Meshes and the label volume are adapted from it and carry the same licence. It was built on another MNI template version and it does not separate GPe from GPi, thalamic nuclei or the STN.</li>
+        <li><b>{t('Resonancia.', 'MRI.')}</b> <Out href="https://www.mcgill.ca/bic/icbm152-152-nonlinear-atlases-version-2009">{t('ICBM 152 no lineal simétrica 2009a', 'ICBM 152 nonlinear symmetric 2009a')}</Out>, T1, 1 mm. {t('Es el promedio de muchas personas, no la imagen de un individuo.', 'It is an average of many people, not an individual scan.')} Copyright (C) 1993–2004 Louis Collins, McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University. {t('Copia convertida distribuida con Nilearn, usada sin cambios.', 'Converted copy distributed with Nilearn, used unchanged.')}</li>
+        <li><b>{t('Superficie del cerebro.', 'Brain surface.')}</b> {t('Calculada para este atlas con los mapas de sustancia gris y blanca de la misma plantilla. Ilustra la plantilla; no es la segmentación de una persona.', 'Computed for this atlas from the grey and white matter maps of the same template. It illustrates the template; it is not a segmentation of a person.')}</li>
+        <li><b>{t('Estructuras profundas.', 'Deep structures.')}</b> <Out href="https://fsl.fmrib.ox.ac.uk/fsl/docs/license.html">Harvard-Oxford</Out>, CC BY-SA 4.0. {t('Mallas y volumen adaptados de ese atlas, con la misma licencia. No separa GPe de GPi, ni los núcleos talámicos, ni el STN.', 'Meshes and label volume adapted from that atlas, under the same licence. It does not separate GPe from GPi, the thalamic nuclei or the STN.')}</li>
       </ul>
-      <h3>Regulatory sources</h3>
-      <ul>{regulatory.map((r) => <li key={r.id}><a href={r.url} target="_blank" rel="noopener">{r.title}</a></li>)}</ul>
+      <h3>{t('Fuentes regulatorias', 'Regulatory sources')}</h3>
+      <ul>{regulatory.map((r) => <li key={r.id}><Out href={r.url}>{r.title}</Out></li>)}</ul>
     </div>
   );
 }
 
 function About() {
+  const { t } = useLang();
   return (
-    <div className="prose-sm">
-      <p>DBS Atlas shows published landmarks for deep brain stimulation and MR-guided focused ultrasound on one MNI152 brain. The two techniques are stored, coloured and filtered separately, and each landmark links to its own source.</p>
-      <h3>Coordinate convention</h3>
-      <p>All positions are MNI152 coordinates in millimetres, in RAS order: X grows towards patient right, Y towards the front and Z towards the top. The origin sits near the anterior commissure. MRI slices use the nearest 1 mm voxel, while labels keep the published decimals.</p>
-      <p>In radiological view, patient right appears on the left of the axial and coronal slices. Turn it off for the neurological convention. The 3D view always shows the brain as it is in space, so check the letters when you compare the two.</p>
-      <h3>AC-PC and Talairach</h3>
-      <p>Surgical coordinates measured from the commissures are a different system. This atlas never converts between systems. If a source published AC-PC values only, they appear as text and no point is drawn. When a paper made its own conversion to MNI, the entry says so.</p>
-      <h3>Linked and independent planes</h3>
-      <p>With linked planes on, a click moves the shared cursor and all three slices follow. Turn linking off to scroll one plane without moving the cursor.</p>
-      <h3>Acknowledgement</h3>
-      <p>The idea and several interaction patterns follow the <a href="https://rasan17.github.io/dbs/" target="_blank" rel="noopener">DBS Atlas by rasan17</a>. This is a separate implementation with its own code and a database checked again from the sources.</p>
+    <div className="prose">
+      <p>{t(`${BRAND.name} pone dos técnicas de neurocirugía funcional sobre el mismo cerebro: la estimulación cerebral profunda y el ultrasonido focalizado. El nombre viene de ahí: dos lentes que miran el mismo punto. En lugar de dar una coordenada por diana, muestra cuánto difieren los estudios y qué evidencia hay detrás.`, `${BRAND.name} places two functional neurosurgery techniques on the same brain: deep brain stimulation and focused ultrasound. The name comes from there: two lenses looking at the same point. Instead of giving one coordinate per target, it shows how much studies differ and what evidence lies behind them.`)}</p>
+      <h3>{t('Coordenadas', 'Coordinates')}</h3>
+      <p>{t('Todas las posiciones son MNI152 en milímetros: X crece hacia la derecha del paciente, Y hacia delante y Z hacia arriba. El origen queda cerca de la comisura anterior. Los cortes usan el vóxel de 1 mm más cercano y las etiquetas conservan los decimales publicados.', 'All positions are MNI152 in millimetres: X grows towards patient right, Y forwards and Z upwards. The origin sits near the anterior commissure. Slices use the nearest 1 mm voxel and labels keep the published decimals.')}</p>
+      <p>{t('Las coordenadas quirúrgicas AC-PC son otro sistema. Este atlas nunca convierte entre sistemas. Si una fuente solo publicó AC-PC, el valor aparece como texto y sin punto. Si un artículo hizo su propia conversión a MNI, la ficha lo dice.', 'Surgical AC-PC coordinates are a different system. This atlas never converts between systems. If a source published AC-PC only, the value appears as text with no point. If a paper made its own conversion to MNI, the record says so.')}</p>
+      <h3>{t('Hecho con', 'Built with')}</h3>
+      <p>React, Three.js, React Three Fiber, Drei, Zustand, Tailwind CSS, Vite. {t('Tipografía Schibsted Grotesk (OFL).', 'Schibsted Grotesk typeface (OFL).')} {t('El código tiene licencia MIT; las imágenes conservan sus propios términos.', 'The code is MIT licensed; the imaging keeps its own terms.')}</p>
+      <p className="text-soft">{BRAND.name} {BRAND.version}</p>
     </div>
   );
 }
 
 function References() {
-  return (
-    <div className="prose-sm"><ol className="grid gap-3 list-decimal pl-6">{[...publications].sort((a, b) => a.authors.localeCompare(b.authors)).map((p) => {
-      const used = targets.filter((t) => t.reference === p.id || t.original === p.id);
-      return <li key={p.id} className="[overflow-wrap:anywhere]"><Citation p={p} />{used.length > 0 && <div className="text-soft text-[13px]">Used for {[...new Set(used.map((t) => `${t.abbr} (${t.modality === 'FUS' ? 'ultrasound' : 'DBS'}, ${t.condition})`))].join('; ')}</div>}</li>;
-    })}</ol></div>
-  );
+  const { t, d } = useLang();
+  const uses = useMemo(() => {
+    const m = new Map<string, Set<string>>();
+    const add = (id: string | null | undefined, text: string) => { if (id) m.set(id, (m.get(id) ?? new Set()).add(text)); };
+    for (const x of targets) for (const r of [x.reference, x.original]) add(r, `${x.abbr} (${t(techText[x.modality])}, ${d(x.condition)})`);
+    for (const f of FAMILIES) for (const o of f.items) for (const r of [o.ref, o.via]) add(r, t('mapa de variabilidad', 'variability map'));
+    for (const x of DISEASES) for (const e of [...x.DBS, ...x.FUS, x.headToHead]) add(e?.ref, t(`comparación en ${x.short.es}`, `comparison in ${x.short.en}`));
+    return m;
+  }, [t, d]);
+  return <ol className="grid gap-3 list-decimal pl-6 text-[14px]">{[...publications].sort((a, b) => a.authors.localeCompare(b.authors)).map((p) => <li key={p.id}><Citation id={p.id} />{uses.has(p.id) && <div className="text-soft text-[13px]">{t('Se usa en', 'Used in')}: {[...uses.get(p.id)!].join('; ')}</div>}</li>)}</ol>;
 }
 
-const FORMATS = { csv: ['CSV', toCsv, 'text/csv'], json: ['JSON', toJson, 'application/json'], ris: ['References (RIS)', toRis, 'application/x-research-info-systems'] } as const;
+const FORMATS = { csv: ['CSV', 'CSV', 'text/csv'], json: ['JSON', 'JSON', 'application/json'], ris: ['Referencias (RIS)', 'References (RIS)', 'application/x-research-info-systems'] } as const;
 function Export() {
   const s = useAtlas();
+  const { t } = useLang();
   const [f, setF] = useState<keyof typeof FORMATS>('csv');
-  const [scope, setScope] = useState<'visible' | 'selected' | 'favourites'>('visible');
-  const list = scope === 'selected' ? [byId.get(s.selectedId)!] : scope === 'favourites' ? targets.filter((t) => s.favourites.includes(t.id)) : visibleTargets(s);
-  const text = useMemo(() => FORMATS[f][1](list), [f, list.map((t) => t.id).join()]); // eslint-disable-line
+  const [scope, setScope] = useState<'visible' | 'all' | 'selected' | 'favourites' | 'points'>('all');
+  const list = scope === 'selected' ? [byId.get(s.selectedId)!] : scope === 'favourites' ? targets.filter((x) => s.favourites.includes(x.id)) : scope === 'all' ? targets : visibleTargets(s);
+  const kind = scope === 'points' ? 'csv' : f;
+  const text = useMemo(() => (scope === 'points' ? observationsCsv() : { csv: toCsv, json: toJson, ris: toRis }[f](list)), [f, scope, list.map((x) => x.id).join()]); // eslint-disable-line
+  const count = scope === 'points' ? FAMILIES.reduce((n, x) => n + x.items.length, 0) : list.length;
   const save = () => {
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([f === 'csv' ? '\ufeff' + text : text], { type: FORMATS[f][2] }));
-    a.download = `dbs-atlas-landmarks.${f}`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    a.href = URL.createObjectURL(new Blob([kind === 'csv' ? '\ufeff' + text : text], { type: FORMATS[kind][2] }));
+    a.download = `${BRAND.storage}-${scope === 'points' ? 'variability' : 'targets'}.${kind}`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   };
   return (
     <div className="grid gap-3">
-      <div className="flex flex-wrap gap-2">
-        <select className="field" id="export-scope" aria-label="Entries to export" value={scope} onChange={(e) => setScope(e.target.value as typeof scope)}><option value="visible">Entries in the current list</option><option value="selected">Selected target</option><option value="favourites">Favourites</option></select>
-        {(Object.keys(FORMATS) as (keyof typeof FORMATS)[]).map((k) => <button key={k} className="btn" aria-pressed={f === k} onClick={() => setF(k)}>{FORMATS[k][0]}</button>)}
-        <span className="self-center text-soft">{list.length} {list.length === 1 ? 'entry' : 'entries'}</span>
+      <div className="flex flex-wrap gap-2 items-center">
+        <select className="field" id="export-scope" aria-label={t('Qué exportar', 'What to export')} value={scope} onChange={(e) => setScope(e.target.value as typeof scope)}>
+          <option value="all">{t('Todas las dianas', 'All targets')}</option><option value="visible">{t('Dianas de la lista actual', 'Targets in the current list')}</option><option value="selected">{t('Diana elegida', 'Chosen target')}</option><option value="favourites">{t('Favoritas', 'Favourites')}</option><option value="points">{t('Puntos del mapa de variabilidad', 'Variability map points')}</option></select>
+        {scope !== 'points' && (Object.keys(FORMATS) as (keyof typeof FORMATS)[]).map((k) => <button key={k} className="btn" aria-pressed={f === k} onClick={() => setF(k)}>{t(FORMATS[k][0], FORMATS[k][1])}</button>)}
+        <span className="text-soft num">{count} {t(count === 1 ? 'registro' : 'registros', count === 1 ? 'record' : 'records')}</span>
       </div>
-      <textarea readOnly className="num text-[12px] bg-base border border-line rounded-md p-3 h-72 whitespace-pre" value={text} aria-label="Export preview" data-testid="export-text" />
-      <p className="text-soft text-[13px]">Mirrored, calculated and unavailable coordinates are marked in the export. RIS lists the first authors stored in the atlas; complete them from the DOI.</p>
-      <div className="flex gap-2"><CopyButton text={text} />{!import.meta.env.VITE_NO_DOWNLOAD && <button className="btn" onClick={save} disabled={!list.length}>Download file</button>}</div>
+      <textarea readOnly className="num text-[12px] bg-raised border border-line rounded-xl p-3 h-72 whitespace-pre" value={text} aria-label={t('Vista previa', 'Preview')} data-testid="export-text" />
+      <p className="text-soft text-[13px]">{t('Los datos se exportan en inglés para que sirvan en cualquier análisis. Las coordenadas reflejadas, calculadas o no disponibles van marcadas. RIS incluye los primeros autores; completa la lista desde el DOI.', 'Data are exported in English. Mirrored, calculated and unavailable coordinates are marked. RIS lists the first authors; complete them from the DOI.')}</p>
+      <div className="flex gap-2"><CopyButton text={text} />{!import.meta.env.VITE_NO_DOWNLOAD && <button className="btn btn-main" onClick={save} disabled={!count}>{t('Descargar', 'Download')}</button>}</div>
     </div>
   );
 }
 
-const tag = (t: typeof targets[number]) => `${t.abbr} (${t.modality === 'FUS' ? 'ultrasound' : 'DBS'}, ${t.condition})`;
-function Compare() {
+function Guide() {
+  const { t } = useLang();
   const s = useAtlas();
-  const list = s.compare.map((id) => byId.get(id)!);
-  if (list.length < 2) return (
-    <div className="grid gap-3"><p>Choose two to four entries to compare. {list.length === 1 && <>You have picked <b>{list[0].abbr}</b> so far.</>}</p>
-      <div className="grid sm:grid-cols-2 gap-1 max-h-80 overflow-y-auto">{targets.map((t) => <label key={t.id} className="toggle"><input type="checkbox" checked={s.compare.includes(t.id)} onChange={() => s.toggleCompare(t.id)} />{t.abbr}, {t.modality === 'FUS' ? 'ultrasound' : 'DBS'}, {t.condition}</label>)}</div></div>
-  );
-  const cells: [string, (t: typeof list[number]) => React.ReactNode][] = [
-    ['Technique', (t) => modalityText[t.modality]], ['Condition', (t) => t.condition], ['Status', (t) => statusText[t.status]],
-    ['Left', (t) => { const p = pointFor(t, 'L'); return p ? <><span className="num">{formatPoint(p.point)}</span><br /><span className="text-soft">{originText[p.origin]}</span></> : 'Unavailable'; }],
-    ['Right', (t) => { const p = pointFor(t, 'R'); return p ? <><span className="num">{formatPoint(p.point)}</span><br /><span className="text-soft">{originText[p.origin]}</span></> : 'Unavailable'; }],
-    ['Measures', (t) => t.measurement.description], ['Population', (t) => `${t.study.population || 'Not applicable'}${t.study.n ? ` (n = ${t.study.n})` : ''}`], ['Template', (t) => t.coordinates?.template ?? 'Not applicable'],
+  const items: [Parameters<typeof s.open>[0], string, string][] = [
+    ['explore', t('Explorar', 'Explore'), t('Elige una diana por región y técnica. El cerebro y la resonancia van a ese punto, y la ficha dice qué se midió y dónde se publicó.', 'Choose a target by region and technique. The brain and the MRI go to that point, and the record says what was measured and where it was published.')],
+    ['compare', t('DBS o ultrasonido', 'DBS or ultrasound'), t('Elige una enfermedad y lee ambas técnicas lado a lado, con sus resultados y efectos adversos.', 'Choose a disease and read both techniques side by side, with their results and adverse effects.')],
+    ['variability', t('Variabilidad', 'Variability'), t('Mira cuánto difieren los puntos que distintos estudios publican para la misma diana.', 'See how much the points published by different studies differ for the same target.')],
+    ['ultrasound', t('Cómo funciona el ultrasonido', 'How ultrasound works'), t('El papel del cráneo, qué se revisa antes de tratar y los pasos del procedimiento.', 'The role of the skull, what is checked before treatment and the steps of the procedure.')],
+    ['learn', t('Practicar', 'Practise'), t('Coloca dianas en la resonancia y resuelve casos.', 'Place targets on the MRI and work through cases.')],
   ];
   return (
     <div className="grid gap-4">
-      <div className="overflow-x-auto"><table className="w-full text-left text-[13px] border-collapse">
-        <thead><tr><th className="w-24" />{list.map((t) => <th key={t.id} className="p-2 align-top min-w-40"><button className="text-amber font-semibold" onClick={() => { s.select(t.id, s.side); s.set({ dialog: null }); }}>{t.abbr}</button><button className="icon-btn ml-1" aria-label={`Remove ${t.abbr}`} onClick={() => s.toggleCompare(t.id)}>✕</button></th>)}</tr></thead>
-        <tbody>{cells.map(([l, f]) => <tr key={l} className="border-t border-line"><th className="p-2 pl-0 align-top font-normal text-soft">{l}</th>{list.map((t) => <td key={t.id} className="p-2 align-top">{f(t)}</td>)}</tr>)}</tbody></table></div>
-      <div><h3 className="font-semibold mb-1">Distance between landmarks, {s.side === 'L' ? 'left' : 'right'} side</h3>
-        <ul>{list.flatMap((a, i) => list.slice(i + 1).map((b) => { const p = pointFor(a, s.side), q = pointFor(b, s.side); return <li key={a.id + b.id}>{tag(a)} to {tag(b)}: <span className="num text-amber">{p && q ? `${distance(p.point, q.point).toFixed(1)} mm` : 'unavailable'}</span></li>; }))}</ul>
-        <p className="text-soft text-[13px] mt-1">An electrode site and a thermal lesion are different measurements, and templates differ between studies. Do not rank targets by these distances.</p></div>
-      <button className="btn justify-self-start" onClick={() => s.set({ compare: [] })}>Clear comparison</button>
+      <p className="text-[15px]">{t('Dianas publicadas de neurocirugía funcional sobre un cerebro MNI152. ¿Por dónde quieres empezar?', 'Published functional neurosurgery targets on an MNI152 brain. Where would you like to start?')}</p>
+      <ul className="grid gap-1 -mx-3">{items.map(([w, l, d]) => <li key={w}><button className="w-full text-left rounded-xl px-3 py-2 hover:bg-raised" onClick={() => { s.set({ dialog: null }); s.open(w); }}><b className="font-semibold underline underline-offset-3 decoration-1">{l}</b><span className="block text-[14px] text-soft">{d}</span></button></li>)}</ul>
+      <p className="text-[14px]">{t('Arrastra el cerebro para girarlo y usa la rueda para acercarlo. En la resonancia, haz clic para mover el cursor y usa la rueda para cambiar de corte. Un símbolo relleno está en ese corte; uno hueco, a pocos milímetros.', 'Drag the brain to turn it and scroll to zoom. On the MRI, click to move the cursor and scroll to change slice. A filled symbol lies on that slice; a hollow one, a few millimetres away.')}</p>
     </div>
   );
 }
 
-const STEPS: [string, string][] = [
-  ['Pick a landmark', 'Use the library on the left. Filter by technique or condition, or search by nucleus, disease or author. The 3D brain and the three MRI slices move to it.'],
-  ['Turn the brain', 'Drag to rotate, scroll to zoom and right-drag to pan. Change to a cut or to Crop to see the MRI inside. Display holds opacity, hemispheres and deep structures.'],
-  ['Read the slices', 'Click a slice to move the cursor and scroll to change level. The ring marks the landmark only on its nearest slice. The letters show orientation.'],
-  ['Check the evidence', 'The panel on the right says what was measured, in whom, on which template and where it was published. Look for “mirrored” and “unavailable”.'],
-];
-function Guide() {
-  const [i, setI] = useState(0);
-  const close = () => useAtlas.getState().set({ dialog: null });
-  return (
-    <div className="grid gap-3 min-h-44 content-between">
-      <div><p className="text-soft text-[13px]">Step {i + 1} of {STEPS.length}</p><h3 className="text-xl font-semibold mt-1">{STEPS[i][0]}</h3><p className="mt-2 text-[15px] max-w-[62ch]">{STEPS[i][1]}</p></div>
-      <div className="flex gap-2"><button className="btn" disabled={!i} onClick={() => setI(i - 1)}>Back</button>{i < STEPS.length - 1 ? <button className="btn" onClick={() => setI(i + 1)}>Next</button> : <button className="btn" onClick={close}>Start exploring</button>}<button className="btn ml-auto" onClick={() => useAtlas.getState().set({ dialog: 'sources' })}>Sources and limits</button></div>
-    </div>
-  );
+function Shortcuts() {
+  const { t } = useLang();
+  const keys = [['/', t('Buscar', 'Search')], ['N, P', t('Diana siguiente o anterior', 'Next or previous target')], ['S', t('Cambiar de lado', 'Switch side')], ['1, 2, 3', t('Corte axial, coronal o sagital', 'Axial, coronal or sagittal cut')], ['V', t('Abrir ventana al cursor', 'Open a window to the cursor')], ['0', t('Cerrar cortes', 'Close cuts')], ['H', t('Volver a la vista inicial', 'Return to the first view')], [t('Flechas', 'Arrows'), t('Mover el cursor 1 mm en el corte activo', 'Move the cursor 1 mm on the focused slice')], [t('Re Pág, Av Pág', 'Page Up, Page Down'), t('Cambiar de corte', 'Change slice')], [t('Ctrl + rueda', 'Ctrl + scroll'), t('Acercar la resonancia', 'Zoom the MRI')], ['?', t('Esta lista', 'This list')]];
+  return <dl className="grid gap-2">{keys.map(([k, d]) => <div key={k} className="grid grid-cols-[150px_1fr]"><dt className="font-semibold">{k}</dt><dd>{d}</dd></div>)}</dl>;
 }
-const KEYS = [['/', 'Search'], ['N, P', 'Next or previous target in the list'], ['S', 'Switch side'], ['1 to 5', 'Whole, axial, coronal, sagittal, crop'], ['H', 'Reset the camera'], ['Arrows', 'Move the cursor 1 mm (slice focused)'], ['Page Up, Page Down', 'Change slice (slice focused)'], ['Ctrl + scroll', 'Zoom the slices'], ['?', 'This list']];
-const Shortcuts = () => <dl className="grid gap-2">{KEYS.map(([k, d]) => <div key={k} className="grid grid-cols-[170px_1fr]"><dt className="num text-teal">{k}</dt><dd>{d}</dd></div>)}</dl>;
 
-const ALL: Record<DialogName, [string, () => React.ReactNode]> = {
-  sources: ['Sources and limitations', Sources], about: ['About this atlas', About], references: ['References', References], export: ['Export', Export], compare: ['Compare targets', Compare], guide: ['Quick guide', Guide], shortcuts: ['Keyboard shortcuts', Shortcuts],
+const ALL: Record<DialogName, [string, string, () => React.ReactNode]> = {
+  sources: ['Fuentes y límites', 'Sources and limits', Sources], about: [`Acerca de ${BRAND.name}`, `About ${BRAND.name}`, About], references: ['Referencias', 'References', References],
+  export: ['Exportar datos', 'Export data', Export], guide: [`Bienvenido a ${BRAND.name}`, `Welcome to ${BRAND.name}`, Guide], shortcuts: ['Atajos de teclado', 'Keyboard shortcuts', Shortcuts],
 };
 export function Dialogs() {
   const d = useAtlas((s) => s.dialog);
   const set = useAtlas((s) => s.set);
+  const { t } = useLang();
   if (!d) return null;
-  const [title, Body] = ALL[d];
-  return <Modal key={d} title={title} onClose={() => { if (useAtlas.getState().dialog === d) set({ dialog: null }); }}><Body /></Modal>;
+  const [es, en, Body] = ALL[d];
+  return <Modal key={d} title={t(es, en)} onClose={() => { if (useAtlas.getState().dialog === d) set({ dialog: null }); }}><Body /></Modal>;
 }

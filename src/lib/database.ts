@@ -1,6 +1,7 @@
 import targetsJson from '../data/targets.json';
 import refsJson from '../data/references.json';
-import type { Publication, Side, Target, Vec3 } from './types';
+import { local, tx, type Txt } from './i18n';
+import type { Modality, Publication, Side, Target, Vec3 } from './types';
 
 export const targets = targetsJson as unknown as Target[];
 export const publications = refsJson.publications as Publication[];
@@ -36,19 +37,23 @@ export function defaultSide(t: Target): Side {
   return c && !c.right && c.left ? 'L' : 'R';
 }
 
-export const originText: Record<PointOrigin, string> = {
-  published: 'Published value',
-  mirrored: 'Mirrored from the published side',
-  'range-centre': 'Centre of a published range, calculated here',
+export const originText: Record<PointOrigin, Txt> = {
+  published: tx('Valor publicado', 'Published value'),
+  mirrored: tx('Reflejado desde el lado publicado', 'Mirrored from the published side'),
+  'range-centre': tx('Centro de un rango publicado, calculado aquí', 'Centre of a published range, calculated here'),
 };
 
-export const statusText = {
-  labelled: 'US-labelled indication',
-  humanitarian: 'US humanitarian exemption',
-  research: 'Investigational',
-} as const;
+export const statusText: Record<Target['status'], Txt> = {
+  labelled: tx('Indicación aprobada en EE. UU.', 'US-labelled indication'),
+  humanitarian: tx('Exención humanitaria en EE. UU.', 'US humanitarian exemption'),
+  research: tx('En investigación', 'Investigational'),
+};
 
-export const modalityText = { DBS: 'Deep brain stimulation', FUS: 'Focused ultrasound' } as const;
+export const modalityText: Record<Modality, Txt> = {
+  DBS: tx('Estimulación cerebral profunda', 'Deep brain stimulation'),
+  FUS: tx('Ultrasonido focalizado', 'Focused ultrasound'),
+};
+export const techText: Record<'DBS' | 'FUS' | 'RF', Txt> = { DBS: tx('DBS', 'DBS'), FUS: tx('Ultrasonido', 'Ultrasound'), RF: tx('Radiofrecuencia', 'Radiofrequency') };
 
 export const groups = [
   "Parkinson's disease", 'Essential tremor', 'Dystonia', 'Epilepsy',
@@ -62,8 +67,9 @@ export function searchTargets(list: Target[], query: string) {
   if (!words.length) return list;
   return list.filter((t) => {
     const ref = t.reference ? publicationById.get(t.reference) : undefined;
-    const text = fold([t.abbr, t.name, t.structure, t.condition, t.group, modalityText[t.modality],
-      statusText[t.status], ref?.authors, ref?.year].join(' '));
+    const names = [t.name, t.structure, t.condition, t.group];
+    const text = fold([t.abbr, ...names, ...names.map((n) => local(n, 'es')), ...Object.values(modalityText[t.modality]),
+      ...Object.values(statusText[t.status]), ref?.authors, ref?.year].join(' '));
     return words.every((w) => text.includes(w));
   });
 }

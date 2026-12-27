@@ -1,3 +1,4 @@
+import { tx, type Txt } from './i18n';
 import type { Vec3 } from './types';
 
 /**
@@ -39,11 +40,11 @@ export const formatPoint = (p: Vec3) => p.map((v) => mm(v)).join(', ');
 export const plainPoint = (p: Vec3) => p.map((v) => Number(v.toFixed(2)) + 0).join(', ');
 
 export type PlaneId = 'axial' | 'coronal' | 'sagittal';
-export interface Plane { id: PlaneId; label: string; u: 0 | 1 | 2; v: 0 | 1 | 2; n: 0 | 1 | 2 }
+export interface Plane { id: PlaneId; label: Txt; u: 0 | 1 | 2; v: 0 | 1 | 2; n: 0 | 1 | 2 }
 export const PLANES: Plane[] = [
-  { id: 'axial', label: 'Axial', u: 0, v: 1, n: 2 },
-  { id: 'coronal', label: 'Coronal', u: 0, v: 2, n: 1 },
-  { id: 'sagittal', label: 'Sagittal', u: 1, v: 2, n: 0 },
+  { id: 'axial', label: tx('Axial', 'Axial'), u: 0, v: 1, n: 2 },
+  { id: 'coronal', label: tx('Coronal', 'Coronal'), u: 0, v: 2, n: 1 },
+  { id: 'sagittal', label: tx('Sagital', 'Sagittal'), u: 1, v: 2, n: 0 },
 ];
 
 /** Horizontal screen direction of +u. Radiological view puts patient right on screen left. */
@@ -59,6 +60,19 @@ export function edgeLetters(plane: Plane, radiological: boolean) {
   };
 }
 
-export interface Box { lo: Vec3; hi: Vec3 }
-export const fullBox = (): Box => ({ lo: [...MIN], hi: [...MAX] });
-export const isFull = (b: Box) => b.lo.every((v, a) => v <= MIN[a]) && b.hi.every((v, a) => v >= MAX[a]);
+/**
+ * Cuts. Each enabled axis removes the tissue on one side of its plane; with several axes enabled only
+ * their common region is removed, which opens a wedge (two axes) or a corner window (three).
+ */
+export interface Cuts { on: [boolean, boolean, boolean]; side: [1 | -1, 1 | -1, 1 | -1] }
+export const isRemoved = (p: Vec3, cuts: Cuts, at: Vec3) =>
+  cuts.on.some(Boolean) && cuts.on.every((on, a) => !on || cuts.side[a] * (p[a] - at[a]) > 0);
+/** Extent of a cut face: full along free axes, the removed part along the other cut axes. */
+export function faceExtent(axis: number, cuts: Cuts, at: Vec3): { lo: Vec3; hi: Vec3 } {
+  const lo = [...MIN] as Vec3, hi = [...MAX] as Vec3;
+  for (const a of [0, 1, 2]) {
+    if (a === axis) lo[a] = hi[a] = at[a];
+    else if (cuts.on[a]) (cuts.side[a] > 0 ? lo : hi)[a] = at[a];
+  }
+  return { lo, hi };
+}
